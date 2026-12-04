@@ -150,7 +150,7 @@ export function DashboardOverview() {
       {/* Header Banner — Light White & Bluish-Gray with Red Accent */}
       <div className="bg-white border border-[#E2E8F0] rounded-2xl p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-2xs">
         <div className="space-y-1.5">
-          <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-[#FFF2F2] border border-[#FCD6D8] text-[11px] font-bold uppercase tracking-widest text-[#ED1B23]">
+          <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-[#FFF2F2] border border-[#FCD6D8] text-[11px] font-bold uppercase tracking-widest text-[#CC0001]">
             PrintKit Next.js CMS
           </span>
           <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#1E293B]">
@@ -167,7 +167,7 @@ export function DashboardOverview() {
           disabled={loading}
           className="px-4 py-2.5 rounded-xl bg-[#F7F8FC] hover:bg-[#EEF2F7] border border-[#E2E8F0] text-[#334155] text-xs font-bold flex items-center gap-2 cursor-pointer shrink-0 self-start md:self-center transition-colors"
         >
-          <RefreshCw className={`w-4 h-4 text-[#ED1B23] ${loading ? "animate-spin" : ""}`} />
+          <RefreshCw className={`w-4 h-4 text-[#CC0001] ${loading ? "animate-spin" : ""}`} />
           <span>Refresh Status</span>
         </button>
       </div>
@@ -178,7 +178,7 @@ export function DashboardOverview() {
         <div className="bg-white rounded-2xl border border-[#E2E8F0] p-5 space-y-3">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2.5">
-              <div className="w-10 h-10 rounded-xl bg-[#FFF2F2] border border-[#FCD6D8] text-[#ED1B23] flex items-center justify-center">
+              <div className="w-10 h-10 rounded-xl bg-[#FFF2F2] border border-[#FCD6D8] text-[#CC0001] flex items-center justify-center">
                 <Database className="w-5 h-5" />
               </div>
               <div>
@@ -210,7 +210,7 @@ export function DashboardOverview() {
             type="button"
             onClick={handleSeedDatabase}
             disabled={seeding || !status?.database.configured}
-            className="w-full py-2.5 px-3 rounded-xl bg-[#ED1B23] hover:bg-[#C51017] disabled:bg-[#E2E8F0] disabled:text-[#94A3B8] text-white text-xs font-bold flex items-center justify-center gap-2 transition-colors cursor-pointer disabled:cursor-not-allowed shadow-2xs"
+            className="w-full py-2.5 px-3 rounded-xl bg-[#CC0001] hover:bg-[#A80001] disabled:bg-[#E2E8F0] disabled:text-[#94A3B8] text-white text-xs font-bold flex items-center justify-center gap-2 transition-colors cursor-pointer disabled:cursor-not-allowed shadow-2xs"
           >
             <Sparkles className="w-3.5 h-3.5" />
             <span>
@@ -224,7 +224,7 @@ export function DashboardOverview() {
             <p className="text-[11px] font-semibold text-[#247A45]">{seedMessage}</p>
           )}
           {seedError && (
-            <p className="text-[11px] font-semibold text-[#ED1B23]">{seedError}</p>
+            <p className="text-[11px] font-semibold text-[#CC0001]">{seedError}</p>
           )}
         </div>
 
@@ -232,7 +232,7 @@ export function DashboardOverview() {
         <div className="bg-white rounded-2xl border border-[#E2E8F0] p-5 space-y-3">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2.5">
-              <div className="w-10 h-10 rounded-xl bg-[#FFF2F2] border border-[#FCD6D8] text-[#ED1B23] flex items-center justify-center">
+              <div className="w-10 h-10 rounded-xl bg-[#FFF2F2] border border-[#FCD6D8] text-[#CC0001] flex items-center justify-center">
                 <Cloud className="w-5 h-5" />
               </div>
               <div>
@@ -245,7 +245,7 @@ export function DashboardOverview() {
                 <CheckCircle2 className="w-3.5 h-3.5" /> Connected
               </span>
             ) : status?.cloudinary.configured ? (
-              <span className="inline-flex items-center gap-1 text-[11px] font-bold text-[#ED1B23] bg-[#FFF2F2] px-2.5 py-1 rounded-full">
+              <span className="inline-flex items-center gap-1 text-[11px] font-bold text-[#CC0001] bg-[#FFF2F2] px-2.5 py-1 rounded-full">
                 <XCircle className="w-3.5 h-3.5" /> Auth Error
               </span>
             ) : (
@@ -265,7 +265,7 @@ export function DashboardOverview() {
 
           <Link
             href="/admin/media"
-            className="w-full py-2.5 px-3 rounded-xl border border-[#E2E8F0] hover:border-[#ED1B23] text-xs font-bold text-[#1E293B] flex items-center justify-center gap-1.5 transition-colors"
+            className="w-full py-2.5 px-3 rounded-xl border border-[#E2E8F0] hover:border-[#CC0001] text-xs font-bold text-[#1E293B] flex items-center justify-center gap-1.5 transition-colors"
           >
             <span>Open Media Library</span>
             <ArrowRight className="w-3.5 h-3.5" />
@@ -276,7 +276,7 @@ export function DashboardOverview() {
         <div className="bg-white rounded-2xl border border-[#E2E8F0] p-5 space-y-3">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2.5">
-              <div className="w-10 h-10 rounded-xl bg-[#FFF2F2] border border-[#FCD6D8] text-[#ED1B23] flex items-center justify-center">
+              <div className="w-10 h-10 rounded-xl bg-[#FFF2F2] border border-[#FCD6D8] text-[#CC0001] flex items-center justify-center">
                 <ShieldAlert className="w-5 h-5" />
               </div>
               <div>
@@ -285,7 +285,7 @@ export function DashboardOverview() {
               </div>
             </div>
             {status?.auth.isUsingDefaultCredentials ? (
-              <span className="inline-flex items-center gap-1 text-[11px] font-bold text-[#ED1B23] bg-[#FFF2F2] px-2.5 py-1 rounded-full">
+              <span className="inline-flex items-center gap-1 text-[11px] font-bold text-[#CC0001] bg-[#FFF2F2] px-2.5 py-1 rounded-full">
                 Default Pass
               </span>
             ) : (
@@ -303,7 +303,7 @@ export function DashboardOverview() {
 
           <Link
             href="/admin/contact"
-            className="w-full py-2.5 px-3 rounded-xl border border-[#E2E8F0] hover:border-[#ED1B23] text-xs font-bold text-[#1E293B] flex items-center justify-center gap-1.5 transition-colors"
+            className="w-full py-2.5 px-3 rounded-xl border border-[#E2E8F0] hover:border-[#CC0001] text-xs font-bold text-[#1E293B] flex items-center justify-center gap-1.5 transition-colors"
           >
             <MapPin className="w-3.5 h-3.5" />
             <span>Configure Contact &amp; Location</span>
@@ -319,13 +319,13 @@ export function DashboardOverview() {
             <Link
               key={card.title}
               href={card.href}
-              className="bg-white rounded-2xl border border-[#E2E8F0] hover:border-[#ED1B23] p-5 transition-all shadow-2xs hover:shadow-md flex flex-col justify-between gap-4 group"
+              className="bg-white rounded-2xl border border-[#E2E8F0] hover:border-[#CC0001] p-5 transition-all shadow-2xs hover:shadow-md flex flex-col justify-between gap-4 group"
             >
               <div className="flex items-center justify-between">
-                <div className="w-10 h-10 rounded-xl bg-[#F7F8FC] group-hover:bg-[#FFF2F2] text-[#1E293B] group-hover:text-[#ED1B23] flex items-center justify-center transition-colors">
+                <div className="w-10 h-10 rounded-xl bg-[#F7F8FC] group-hover:bg-[#FFF2F2] text-[#1E293B] group-hover:text-[#CC0001] flex items-center justify-center transition-colors">
                   <Icon className="w-5 h-5" />
                 </div>
-                <ArrowRight className="w-4 h-4 text-neutral-300 group-hover:text-[#ED1B23] transition-colors" />
+                <ArrowRight className="w-4 h-4 text-neutral-300 group-hover:text-[#CC0001] transition-colors" />
               </div>
 
               <div>

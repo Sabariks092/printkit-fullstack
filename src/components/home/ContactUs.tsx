@@ -96,10 +96,10 @@ export function ContactUs({
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
         {/* Section Header */}
         <div className="flex flex-col items-center text-center lg:items-start lg:text-start max-w-3xl space-y-3 mx-auto lg:mx-0">
-          <span className="text-xs font-bold uppercase tracking-widest text-[#ED1B23] mb-2">
+          <span className="text-xs font-bold uppercase tracking-widest text-[#CC0001] mb-2">
             Direct Print Engineer Desk
           </span>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#0F1117] tracking-tight">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#0E0F09] tracking-tight">
             Connect With Our Print Desk
           </h2>
         </div>
@@ -108,15 +108,15 @@ export function ContactUs({
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           {/* Left Column: Contact Desk Cards Hub */}
           <div className="lg:col-span-5 space-y-4">
-            <div className="bg-white rounded-2xl p-6 border border-[#E5E7EB] shadow-xs flex items-start gap-4 hover:border-[#ED1B23] transition-colors">
-              <div className="w-11 h-11 rounded-xl bg-[#FFF2F2] border border-[#FCD6D8] flex items-center justify-center text-[#ED1B23] shrink-0 mt-0.5">
+            <div className="bg-white rounded-2xl p-6 border border-[#E5E7EB] shadow-xs flex items-start gap-4 hover:border-[#CC0001] transition-colors">
+              <div className="w-11 h-11 rounded-xl bg-[#FFF2F2] border border-[#FCD6D8] flex items-center justify-center text-[#CC0001] shrink-0 mt-0.5">
                 <Phone className="w-5 h-5" />
               </div>
               <div className="flex-1 min-w-0">
-                <h4 className="text-sm font-bold text-[#0F1117]">Direct Call Hotline</h4>
+                <h4 className="text-sm font-bold text-[#0E0F09]">Direct Call Hotline</h4>
                 <a
                   href={`tel:${cleanTel}`}
-                  className="text-sm font-extrabold text-[#ED1B23] hover:underline block mt-0.5"
+                  className="text-sm font-extrabold text-[#CC0001] hover:underline block mt-0.5"
                 >
                   {settings.phone}
                 </a>
@@ -126,15 +126,15 @@ export function ContactUs({
               </div>
             </div>
 
-            <div className="bg-white rounded-2xl p-6 border border-[#E5E7EB] shadow-xs flex items-start gap-4 hover:border-[#ED1B23] transition-colors">
-              <div className="w-11 h-11 rounded-xl bg-[#FFF2F2] border border-[#FCD6D8] flex items-center justify-center text-[#ED1B23] shrink-0 mt-0.5">
+            <div className="bg-white rounded-2xl p-6 border border-[#E5E7EB] shadow-xs flex items-start gap-4 hover:border-[#CC0001] transition-colors">
+              <div className="w-11 h-11 rounded-xl bg-[#FFF2F2] border border-[#FCD6D8] flex items-center justify-center text-[#CC0001] shrink-0 mt-0.5">
                 <Mail className="w-5 h-5" />
               </div>
               <div className="flex-1 min-w-0">
-                <h4 className="text-sm font-bold text-[#0F1117]">Official Email Support</h4>
+                <h4 className="text-sm font-bold text-[#0E0F09]">Official Email Support</h4>
                 <a
                   href={`mailto:${settings.email}`}
-                  className="text-sm font-bold text-[#0F1117] hover:text-[#ED1B23] block mt-0.5"
+                  className="text-sm font-bold text-[#0E0F09] hover:text-[#CC0001] block mt-0.5"
                 >
                   {settings.email}
                 </a>
@@ -144,13 +144,13 @@ export function ContactUs({
               </div>
             </div>
 
-            <div className="bg-white rounded-2xl p-6 border border-[#E5E7EB] shadow-xs space-y-3 hover:border-[#ED1B23] transition-colors">
+            <div className="bg-white rounded-2xl p-6 border border-[#E5E7EB] shadow-xs space-y-3 hover:border-[#CC0001] transition-colors">
               <div className="flex items-start gap-4">
-                <div className="w-11 h-11 rounded-xl bg-[#FFF2F2] border border-[#FCD6D8] flex items-center justify-center text-[#ED1B23] shrink-0 mt-0.5">
+                <div className="w-11 h-11 rounded-xl bg-[#FFF2F2] border border-[#FCD6D8] flex items-center justify-center text-[#CC0001] shrink-0 mt-0.5">
                   <MapPin className="w-5 h-5" />
                 </div>
                 <div className="flex-1 min-w-0">
-                  <h4 className="text-sm font-bold text-[#0F1117]">Production Facility</h4>
+                  <h4 className="text-sm font-bold text-[#0E0F09]">Production Facility</h4>
                   <p className="text-xs text-[#555555] mt-0.5 leading-relaxed font-medium">
                     {settings.address}
                   </p>
@@ -159,7 +159,7 @@ export function ContactUs({
                       href={settings.mapDirectionsUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 text-xs font-bold text-[#ED1B23] hover:underline mt-2"
+                      className="inline-flex items-center gap-1 text-xs font-bold text-[#CC0001] hover:underline mt-2"
                     >
                       <span>Open in Google Maps</span>
                       <ExternalLink className="w-3 h-3" />
@@ -182,13 +182,13 @@ export function ContactUs({
             </div>
 
             {socials.length > 0 && (
-              <div className="bg-white rounded-2xl p-6 border border-[#E5E7EB] shadow-xs space-y-3 hover:border-[#ED1B23] transition-colors">
+              <div className="bg-white rounded-2xl p-6 border border-[#E5E7EB] shadow-xs space-y-3 hover:border-[#CC0001] transition-colors">
                 <div className="flex items-center justify-between">
-                  <h4 className="text-xs font-extrabold uppercase tracking-wider text-[#0F1117]">
+                  <h4 className="text-xs font-extrabold uppercase tracking-wider text-[#0E0F09]">
                     Social Media Connections
                   </h4>
                   {settings.socialHandle && (
-                    <span className="text-[11px] font-mono text-[#ED1B23] font-bold">
+                    <span className="text-[11px] font-mono text-[#CC0001] font-bold">
                       {settings.socialHandle}
                     </span>
                   )}
@@ -206,7 +206,7 @@ export function ContactUs({
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label={social.label}
-                      className="w-10 h-10 rounded-full bg-gradient-to-br from-[#0F1117] via-[#ED1B23] to-[#A30D13] hover:from-[#ED1B23] hover:via-[#A30D13] hover:to-[#0F1117] text-white flex items-center justify-center shadow-md transition-all hover:scale-110 active:scale-95 cursor-pointer border border-white/20 group shrink-0"
+                      className="w-10 h-10 rounded-full bg-gradient-to-br from-[#0E0F09] via-[#CC0001] to-[#8A0001] hover:from-[#CC0001] hover:via-[#8A0001] hover:to-[#0E0F09] text-white flex items-center justify-center shadow-md transition-all hover:scale-110 active:scale-95 cursor-pointer border border-white/20 group shrink-0"
                     >
                       <FontAwesomeIcon
                         icon={social.icon}
@@ -226,18 +226,18 @@ export function ContactUs({
                 <div className="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center shadow-xs">
                   <CheckCircle className="w-8 h-8" />
                 </div>
-                <h3 className="text-2xl sm:text-3xl font-extrabold text-[#0F1117]">
+                <h3 className="text-2xl sm:text-3xl font-extrabold text-[#0E0F09]">
                   Inquiry Received!
                 </h3>
                 <p className="text-xs sm:text-sm text-[#555555] max-w-md leading-relaxed font-medium">
-                  Thank you, <span className="font-bold text-[#0F1117]">{formData.name}</span>. Our senior print engineer will review your specs and contact you within 2 hours.
+                  Thank you, <span className="font-bold text-[#0E0F09]">{formData.name}</span>. Our senior print engineer will review your specs and contact you within 2 hours.
                 </p>
               </div>
             ) : (
               <form onSubmit={handleSubmit} className="space-y-5">
                 <div className="flex items-center justify-between pb-4 border-b border-[#E5E7EB]">
                   <div>
-                    <h3 className="text-lg sm:text-xl font-extrabold text-[#0F1117]">
+                    <h3 className="text-lg sm:text-xl font-extrabold text-[#0E0F09]">
                       Custom Print Specification Form
                     </h3>
                     <p className="text-xs text-[#6B7280] mt-0.5">
@@ -247,14 +247,14 @@ export function ContactUs({
                 </div>
 
                 {submitError && (
-                  <div className="p-3 rounded-xl bg-[#FFF2F2] border border-[#FCD6D8] text-xs font-semibold text-[#ED1B23]">
+                  <div className="p-3 rounded-xl bg-[#FFF2F2] border border-[#FCD6D8] text-xs font-semibold text-[#CC0001]">
                     {submitError}
                   </div>
                 )}
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-xs font-bold text-[#0F1117] mb-1.5">
+                    <label className="block text-xs font-bold text-[#0E0F09] mb-1.5">
                       Full Name *
                     </label>
                     <input
@@ -264,12 +264,12 @@ export function ContactUs({
                       value={formData.name}
                       onChange={handleChange}
                       placeholder="e.g. Vikram Sharma"
-                      className="w-full px-4 py-3 bg-[#F8F9FB] border border-[#E5E7EB] rounded-xl text-xs font-medium focus:border-[#ED1B23] focus:ring-2 focus:ring-[#ED1B23]/20 outline-none transition-all"
+                      className="w-full px-4 py-3 bg-[#F8F9FB] border border-[#E5E7EB] rounded-xl text-xs font-medium focus:border-[#CC0001] focus:ring-2 focus:ring-[#CC0001]/20 outline-none transition-all"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold text-[#0F1117] mb-1.5">
+                    <label className="block text-xs font-bold text-[#0E0F09] mb-1.5">
                       Email Address *
                     </label>
                     <input
@@ -279,14 +279,14 @@ export function ContactUs({
                       value={formData.email}
                       onChange={handleChange}
                       placeholder="e.g. vikram@company.com"
-                      className="w-full px-4 py-3 bg-[#F8F9FB] border border-[#E5E7EB] rounded-xl text-xs font-medium focus:border-[#ED1B23] focus:ring-2 focus:ring-[#ED1B23]/20 outline-none transition-all"
+                      className="w-full px-4 py-3 bg-[#F8F9FB] border border-[#E5E7EB] rounded-xl text-xs font-medium focus:border-[#CC0001] focus:ring-2 focus:ring-[#CC0001]/20 outline-none transition-all"
                     />
                   </div>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                   <div>
-                    <label className="block text-xs font-bold text-[#0F1117] mb-1.5">
+                    <label className="block text-xs font-bold text-[#0E0F09] mb-1.5">
                       Phone Number *
                     </label>
                     <input
@@ -296,19 +296,19 @@ export function ContactUs({
                       value={formData.phone}
                       onChange={handleChange}
                       placeholder="+91 98765 43210"
-                      className="w-full px-4 py-3 bg-[#F8F9FB] border border-[#E5E7EB] rounded-xl text-xs font-medium focus:border-[#ED1B23] focus:ring-2 focus:ring-[#ED1B23]/20 outline-none transition-all"
+                      className="w-full px-4 py-3 bg-[#F8F9FB] border border-[#E5E7EB] rounded-xl text-xs font-medium focus:border-[#CC0001] focus:ring-2 focus:ring-[#CC0001]/20 outline-none transition-all"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold text-[#0F1117] mb-1.5">
+                    <label className="block text-xs font-bold text-[#0E0F09] mb-1.5">
                       Select Product
                     </label>
                     <select
                       name="product"
                       value={formData.product}
                       onChange={handleChange}
-                      className="w-full px-4 py-3 bg-[#F8F9FB] border border-[#E5E7EB] rounded-xl text-xs font-bold focus:border-[#ED1B23] focus:ring-2 focus:ring-[#ED1B23]/20 outline-none transition-all"
+                      className="w-full px-4 py-3 bg-[#F8F9FB] border border-[#E5E7EB] rounded-xl text-xs font-bold focus:border-[#CC0001] focus:ring-2 focus:ring-[#CC0001]/20 outline-none transition-all"
                     >
                       {products.map((p) => (
                         <option key={p.id} value={p.name}>
@@ -320,7 +320,7 @@ export function ContactUs({
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold text-[#0F1117] mb-1.5">
+                    <label className="block text-xs font-bold text-[#0E0F09] mb-1.5">
                       Quantity
                     </label>
                     <input
@@ -329,13 +329,13 @@ export function ContactUs({
                       value={formData.quantity}
                       onChange={handleChange}
                       placeholder="e.g. 500 / 1000"
-                      className="w-full px-4 py-3 bg-[#F8F9FB] border border-[#E5E7EB] rounded-xl text-xs font-medium focus:border-[#ED1B23] focus:ring-2 focus:ring-[#ED1B23]/20 outline-none transition-all"
+                      className="w-full px-4 py-3 bg-[#F8F9FB] border border-[#E5E7EB] rounded-xl text-xs font-medium focus:border-[#CC0001] focus:ring-2 focus:ring-[#CC0001]/20 outline-none transition-all"
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-[#0F1117] mb-1.5">
+                  <label className="block text-xs font-bold text-[#0E0F09] mb-1.5">
                     Job Specifications & Additional Notes
                   </label>
                   <textarea
@@ -344,7 +344,7 @@ export function ContactUs({
                     value={formData.message}
                     onChange={handleChange}
                     placeholder="Provide exact size (e.g. 3.5x2 inch), paper stock (e.g. 350 GSM Velvet), lamination preference, or urgent delivery date..."
-                    className="w-full px-4 py-3 bg-[#F8F9FB] border border-[#E5E7EB] rounded-xl text-xs font-medium focus:border-[#ED1B23] focus:ring-2 focus:ring-[#ED1B23]/20 outline-none transition-all resize-none"
+                    className="w-full px-4 py-3 bg-[#F8F9FB] border border-[#E5E7EB] rounded-xl text-xs font-medium focus:border-[#CC0001] focus:ring-2 focus:ring-[#CC0001]/20 outline-none transition-all resize-none"
                   />
                 </div>
 
@@ -352,7 +352,7 @@ export function ContactUs({
                   <button
                     type="submit"
                     disabled={isSubmitting}
-                    className="px-8 py-3.5 rounded-xl bg-[#ED1B23] hover:bg-[#C51017] text-white font-extrabold text-xs shadow-lg shadow-[#ED1B23]/25 transition-all flex items-center justify-center gap-2.5 cursor-pointer active:scale-95 disabled:opacity-70"
+                    className="px-8 py-3.5 rounded-xl bg-[#CC0001] hover:bg-[#A80001] text-white font-extrabold text-xs shadow-lg shadow-[#CC0001]/25 transition-all flex items-center justify-center gap-2.5 cursor-pointer active:scale-95 disabled:opacity-70"
                   >
                     <span>{isSubmitting ? "Submitting Request..." : "Submit Quote Request"}</span>
                     <Send className="w-4 h-4" />

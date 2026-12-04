@@ -230,7 +230,7 @@ export function CarouselManager() {
         <button
           type="button"
           onClick={openNew}
-          className="px-4 py-2.5 rounded-xl bg-[#ED1B23] hover:bg-[#C51017] text-white text-xs font-bold flex items-center gap-2 shadow-sm cursor-pointer self-start sm:self-auto"
+          className="px-4 py-2.5 rounded-xl bg-[#CC0001] hover:bg-[#A80001] text-white text-xs font-bold flex items-center gap-2 shadow-sm cursor-pointer self-start sm:self-auto"
         >
           <Plus className="w-4 h-4" />
           <span>Add Carousel Slide</span>
@@ -242,7 +242,7 @@ export function CarouselManager() {
           className={`p-3.5 rounded-xl border text-xs font-semibold flex items-center gap-2 ${
             feedback.type === "success"
               ? "bg-emerald-50 border-emerald-200 text-[#247A45]"
-              : "bg-[#FFF2F2] border-[#FCD6D8] text-[#ED1B23]"
+              : "bg-[#FFF2F2] border-[#FCD6D8] text-[#CC0001]"
           }`}
         >
           {feedback.type === "success" ? (
@@ -270,7 +270,7 @@ export function CarouselManager() {
               <div className="grid grid-cols-3 gap-2.5 w-full lg:w-[410px] shrink-0 items-end">
                 <div className="space-y-1">
                   <div className="text-[10px] font-bold text-[#475569] flex items-center gap-1">
-                    <Monitor className="w-3 h-3 text-[#ED1B23]" /> Large (2400×503)
+                    <Monitor className="w-3 h-3 text-[#CC0001]" /> Large (2400×503)
                   </div>
                   <div className="aspect-[2400/503] rounded-lg bg-[#F1F5F9] overflow-hidden border border-[#E2E8F0]">
                     {slide.imageDesktopUrl && (
@@ -285,7 +285,7 @@ export function CarouselManager() {
 
                 <div className="space-y-1">
                   <div className="text-[10px] font-bold text-[#475569] flex items-center gap-1">
-                    <Tablet className="w-3 h-3 text-[#ED1B23]" /> Tablet (1024×540)
+                    <Tablet className="w-3 h-3 text-[#CC0001]" /> Tablet (1024×540)
                   </div>
                   <div className="aspect-[1024/540] rounded-lg bg-[#F1F5F9] overflow-hidden border border-[#E2E8F0]">
                     {(slide.imageTabletUrl || slide.imageDesktopUrl) && (
@@ -300,7 +300,7 @@ export function CarouselManager() {
 
                 <div className="space-y-1">
                   <div className="text-[10px] font-bold text-[#475569] flex items-center gap-1">
-                    <Smartphone className="w-3 h-3 text-[#ED1B23]" /> Small (640×720)
+                    <Smartphone className="w-3 h-3 text-[#CC0001]" /> Small (640×720)
                   </div>
                   <div className="h-20 aspect-[640/720] mx-auto rounded-lg bg-[#F1F5F9] overflow-hidden border border-[#E2E8F0]">
                     {(slide.imageMobileUrl || slide.imageDesktopUrl) && (
@@ -330,7 +330,7 @@ export function CarouselManager() {
                     {slide.isActive ? "Active" : "Hidden"}
                   </span>
                   {slide.categoryTag && (
-                    <span className="text-[11px] font-semibold text-[#ED1B23]">
+                    <span className="text-[11px] font-semibold text-[#CC0001]">
                       {slide.categoryTag}
                     </span>
                   )}
@@ -338,7 +338,7 @@ export function CarouselManager() {
 
                 <h3 className="text-base font-extrabold text-[#1E293B]">
                   {slide.titleWhite}{" "}
-                  <span className="text-[#ED1B23]">{slide.titleRed}</span>
+                  <span className="text-[#CC0001]">{slide.titleRed}</span>
                 </h3>
                 <p className="text-xs text-[#475569] line-clamp-2">
                   {slide.description}
@@ -350,14 +350,14 @@ export function CarouselManager() {
                 <button
                   type="button"
                   onClick={() => openEdit(slide)}
-                  className="px-3.5 py-2 rounded-xl border border-[#E2E8F0] hover:border-[#ED1B23] hover:text-[#ED1B23] text-xs font-bold flex items-center gap-1.5 cursor-pointer"
+                  className="px-3.5 py-2 rounded-xl border border-[#E2E8F0] hover:border-[#CC0001] hover:text-[#CC0001] text-xs font-bold flex items-center gap-1.5 cursor-pointer"
                 >
                   <Pencil className="w-3.5 h-3.5" /> Edit
                 </button>
                 <button
                   type="button"
                   onClick={() => handleDelete(slide)}
-                  className="p-2 rounded-xl border border-[#E2E8F0] hover:border-[#ED1B23] hover:bg-[#FFF2F2] text-[#ED1B23] cursor-pointer"
+                  className="p-2 rounded-xl border border-[#E2E8F0] hover:border-[#CC0001] hover:bg-[#FFF2F2] text-[#CC0001] cursor-pointer"
                   title="Delete slide"
                 >
                   <Trash2 className="w-4 h-4" />
@@ -384,7 +384,7 @@ export function CarouselManager() {
               <button
                 type="button"
                 onClick={() => setIsEditing(false)}
-                className="w-8 h-8 rounded-full bg-white border border-[#E2E8F0] hover:border-[#ED1B23] text-[#475569] hover:text-[#ED1B23] flex items-center justify-center cursor-pointer transition-colors"
+                className="w-8 h-8 rounded-full bg-white border border-[#E2E8F0] hover:border-[#CC0001] text-[#475569] hover:text-[#CC0001] flex items-center justify-center cursor-pointer transition-colors"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -416,7 +416,7 @@ export function CarouselManager() {
                           onClick={() => setPreviewDevice(d.id)}
                           className={`px-3 py-1.5 rounded-lg text-[11px] font-bold flex items-center gap-1.5 cursor-pointer transition-colors ${
                             previewDevice === d.id
-                              ? "bg-[#ED1B23] text-white"
+                              ? "bg-[#CC0001] text-white"
                               : "text-[#475569] hover:bg-[#F7F8FC]"
                           }`}
                         >
@@ -430,7 +430,7 @@ export function CarouselManager() {
 
                   <div className="flex justify-center">
                   <div
-                    className={`relative rounded-xl overflow-hidden bg-[#0F1117] text-white transition-all ${
+                    className={`relative rounded-xl overflow-hidden bg-[#0E0F09] text-white transition-all ${
                       previewDevice === "desktop"
                         ? "w-full aspect-[2400/503]"
                         : previewDevice === "tablet"
@@ -445,12 +445,12 @@ export function CarouselManager() {
                         className="absolute inset-0 w-full h-full object-cover object-center"
                       />
                     )}
-                    <div className="absolute inset-0 bg-gradient-to-r from-[#0F1117]/90 via-[#0F1117]/60 to-transparent" />
+                    <div className="absolute inset-0 bg-gradient-to-r from-[#0E0F09]/90 via-[#0E0F09]/60 to-transparent" />
                     <div className="absolute inset-0 z-10 flex items-center p-5">
                       <div className="max-w-sm space-y-2">
                         <div className="text-base sm:text-lg font-extrabold leading-tight">
                           {form.titleWhite || "Headline White"}{" "}
-                          <span className="text-[#ED1B23]">
+                          <span className="text-[#CC0001]">
                             {form.titleRed || "Accent Red"}
                           </span>
                         </div>
@@ -458,7 +458,7 @@ export function CarouselManager() {
                           {form.description || "Slide description preview..."}
                         </p>
                         <div className="flex gap-2 pt-1">
-                          <span className="px-3 py-1 rounded-md bg-[#ED1B23] text-[10px] font-bold">
+                          <span className="px-3 py-1 rounded-md bg-[#CC0001] text-[10px] font-bold">
                             {form.primaryCta || "Explore"}
                           </span>
                           <span className="px-3 py-1 rounded-md border border-white/30 text-[10px] font-semibold">
@@ -507,7 +507,7 @@ export function CarouselManager() {
                     />
                     <div className="text-[11px] text-[#475569] bg-[#F7F8FC] border border-[#E2E8F0] rounded-lg px-2.5 py-1.5">
                       Size: <strong className="text-[#1E293B]">2400 × 503 px</strong> • Ratio:{" "}
-                      <strong className="text-[#ED1B23]">2400:503 (4.77:1)</strong>
+                      <strong className="text-[#CC0001]">2400:503 (4.77:1)</strong>
                     </div>
                   </div>
 
@@ -529,7 +529,7 @@ export function CarouselManager() {
                     />
                     <div className="text-[11px] text-[#475569] bg-[#F7F8FC] border border-[#E2E8F0] rounded-lg px-2.5 py-1.5">
                       Size: <strong className="text-[#1E293B]">1024 × 540 px</strong> • Ratio:{" "}
-                      <strong className="text-[#ED1B23]">19:10 (1.90:1)</strong>
+                      <strong className="text-[#CC0001]">19:10 (1.90:1)</strong>
                     </div>
                   </div>
 
@@ -551,7 +551,7 @@ export function CarouselManager() {
                     />
                     <div className="text-[11px] text-[#475569] bg-[#F7F8FC] border border-[#E2E8F0] rounded-lg px-2.5 py-1.5">
                       Size: <strong className="text-[#1E293B]">640 × 720 px</strong> • Ratio:{" "}
-                      <strong className="text-[#ED1B23]">8:9 (0.89:1)</strong>
+                      <strong className="text-[#CC0001]">8:9 (0.89:1)</strong>
                     </div>
                   </div>
                 </div>
@@ -571,7 +571,7 @@ export function CarouselManager() {
                       setForm((prev) => ({ ...prev, titleWhite: e.target.value }))
                     }
                     placeholder="e.g. Multi-Page Brochures"
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-[#F7F8FC] border border-[#E2E8F0] text-xs outline-none focus:border-[#ED1B23]"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-[#F7F8FC] border border-[#E2E8F0] text-xs outline-none focus:border-[#CC0001]"
                   />
                 </div>
                 <div>
@@ -585,7 +585,7 @@ export function CarouselManager() {
                       setForm((prev) => ({ ...prev, titleRed: e.target.value }))
                     }
                     placeholder="e.g. & Sales Catalogs."
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-[#F7F8FC] border border-[#E2E8F0] text-xs outline-none focus:border-[#ED1B23]"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-[#F7F8FC] border border-[#E2E8F0] text-xs outline-none focus:border-[#CC0001]"
                   />
                 </div>
                 <div>
@@ -599,7 +599,7 @@ export function CarouselManager() {
                       setForm((prev) => ({ ...prev, categoryTag: e.target.value }))
                     }
                     placeholder="e.g. Commercial Printing"
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-[#F7F8FC] border border-[#E2E8F0] text-xs outline-none focus:border-[#ED1B23]"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-[#F7F8FC] border border-[#E2E8F0] text-xs outline-none focus:border-[#CC0001]"
                   />
                 </div>
               </div>
@@ -614,7 +614,7 @@ export function CarouselManager() {
                   onChange={(e) =>
                     setForm((prev) => ({ ...prev, description: e.target.value }))
                   }
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#F7F8FC] border border-[#E2E8F0] text-xs outline-none focus:border-[#ED1B23]"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#F7F8FC] border border-[#E2E8F0] text-xs outline-none focus:border-[#CC0001]"
                 />
               </div>
 
@@ -760,7 +760,7 @@ export function CarouselManager() {
                           isActive: e.target.checked,
                         }))
                       }
-                      className="w-4 h-4 accent-[#ED1B23]"
+                      className="w-4 h-4 accent-[#CC0001]"
                     />
                     <span>Active Slide</span>
                   </label>
@@ -777,7 +777,7 @@ export function CarouselManager() {
                   <button
                     type="submit"
                     disabled={saving}
-                    className="px-6 py-2.5 rounded-xl bg-[#ED1B23] hover:bg-[#C51017] text-white text-xs font-extrabold flex items-center gap-2 cursor-pointer disabled:opacity-60"
+                    className="px-6 py-2.5 rounded-xl bg-[#CC0001] hover:bg-[#A80001] text-white text-xs font-extrabold flex items-center gap-2 cursor-pointer disabled:opacity-60"
                   >
                     <Save className="w-4 h-4" />
                     <span>{saving ? "Saving..." : "Save Slide"}</span>

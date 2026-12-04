@@ -139,7 +139,7 @@ export function MediaManager() {
               Cloudinary Asset Library
             </h2>
             <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#F1F5F9] border border-[#E2E8F0] text-[11px] font-bold text-[#334155]">
-              <FolderOpen className="w-3.5 h-3.5 text-[#ED1B23]" />
+              <FolderOpen className="w-3.5 h-3.5 text-[#CC0001]" />
               <span>Folder: {folderName}</span>
             </span>
           </div>
@@ -170,7 +170,7 @@ export function MediaManager() {
             type="button"
             onClick={() => fileInputRef.current?.click()}
             disabled={uploading}
-            className="px-4 py-2 rounded-xl bg-[#ED1B23] hover:bg-[#C51017] text-white text-xs font-bold flex items-center gap-2 cursor-pointer disabled:opacity-60 shadow-sm shadow-[#ED1B23]/20"
+            className="px-4 py-2 rounded-xl bg-[#CC0001] hover:bg-[#A80001] text-white text-xs font-bold flex items-center gap-2 cursor-pointer disabled:opacity-60 shadow-sm shadow-[#CC0001]/20"
           >
             {uploading ? (
               <Loader2 className="w-4 h-4 animate-spin" />
@@ -198,7 +198,7 @@ export function MediaManager() {
       )}
 
       {error && (
-        <div className="p-3.5 rounded-xl bg-[#FFF2F2] border border-[#FCD6D8] text-xs font-semibold text-[#ED1B23] flex items-center gap-2">
+        <div className="p-3.5 rounded-xl bg-[#FFF2F2] border border-[#FCD6D8] text-xs font-semibold text-[#CC0001] flex items-center gap-2">
           <AlertCircle className="w-4 h-4 shrink-0" />
           <span>{error}</span>
         </div>
@@ -213,13 +213,13 @@ export function MediaManager() {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder={`Search files inside "${folderName}"...`}
-            className="w-full pl-9 pr-3 py-2 text-xs bg-white border border-[#E2E8F0] rounded-xl text-[#1E293B] placeholder-[#94A3B8] focus:border-[#ED1B23] outline-none"
+            className="w-full pl-9 pr-3 py-2 text-xs bg-white border border-[#E2E8F0] rounded-xl text-[#1E293B] placeholder-[#94A3B8] focus:border-[#CC0001] outline-none"
           />
         </div>
         <span className="text-xs font-semibold text-[#64748B]">
           Showing <strong className="text-[#1E293B]">{filteredAssets.length}</strong>{" "}
           {filteredAssets.length === 1 ? "asset" : "assets"} in{" "}
-          <code className="font-mono text-[#ED1B23]">{folderName}/</code>
+          <code className="font-mono text-[#CC0001]">{folderName}/</code>
         </span>
       </div>
 
@@ -273,7 +273,7 @@ export function MediaManager() {
                   <button
                     type="button"
                     onClick={() => copyUrl(asset)}
-                    className="flex-1 py-1.5 px-2 rounded-lg bg-[#F1F5F9] hover:bg-[#ED1B23] text-[#334155] hover:text-white text-[11px] font-bold flex items-center justify-center gap-1 transition-colors cursor-pointer"
+                    className="flex-1 py-1.5 px-2 rounded-lg bg-[#F1F5F9] hover:bg-[#CC0001] text-[#334155] hover:text-white text-[11px] font-bold flex items-center justify-center gap-1 transition-colors cursor-pointer"
                   >
                     {copiedId === asset.id ? (
                       <>
@@ -288,7 +288,7 @@ export function MediaManager() {
                   <button
                     type="button"
                     onClick={() => handleDelete(asset)}
-                    className="p-1.5 rounded-lg border border-[#E2E8F0] hover:border-[#ED1B23] hover:bg-[#FFF2F2] text-[#ED1B23] cursor-pointer transition-colors"
+                    className="p-1.5 rounded-lg border border-[#E2E8F0] hover:border-[#CC0001] hover:bg-[#FFF2F2] text-[#CC0001] cursor-pointer transition-colors"
                     title="Delete asset"
                   >
                     <Trash2 className="w-3.5 h-3.5" />

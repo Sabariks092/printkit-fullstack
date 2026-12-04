@@ -16,7 +16,7 @@ export const Card = React.forwardRef<HTMLDivElement, CardProps>(
     return (
       <div
         ref={ref}
-        className={`rounded-[12px] border p-6 text-[#0F1117] transition-all duration-200 ${variantStyles[variant]} ${className}`}
+        className={`rounded-[12px] border p-6 text-[#0E0F09] transition-all duration-200 ${variantStyles[variant]} ${className}`}
         {...props}
       >
         {children}

@@ -43,7 +43,7 @@ export function TrustHighlights() {
                 />
               </div>
               <div className="min-w-0">
-                <h3 className="text-[15px] sm:text-[16px] font-bold text-[#ED1B23] leading-snug">
+                <h3 className="text-[15px] sm:text-[16px] font-bold text-[#CC0001] leading-snug">
                   {item.title}
                 </h3>
                 <p className="text-[12.5px] sm:text-[13.5px] text-[#334155] leading-relaxed mt-1 font-normal">

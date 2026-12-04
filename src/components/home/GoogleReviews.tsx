@@ -1,7 +1,7 @@
 "use client";
 
-import React, { useState } from "react";
-import { Star, X } from "lucide-react";
+import React, { useEffect, useState } from "react";
+import { Star } from "lucide-react";
 import { DEFAULT_REVIEWS, DEFAULT_SITE_SETTINGS } from "@/data/defaults";
 import type { GoogleReviewItem, SiteSettings } from "@/types/cms";
 
@@ -46,7 +46,31 @@ export function GoogleReviews({
   const resolvedRating = googleRating ?? settings?.googleRating ?? DEFAULT_SITE_SETTINGS.googleRating;
   const resolvedReviewCount = googleReviewCount ?? settings?.googleReviewCount ?? DEFAULT_SITE_SETTINGS.googleReviewCount;
   const resolvedReviewUrl = googleReviewUrl ?? settings?.googleReviewUrl ?? DEFAULT_SITE_SETTINGS.googleReviewUrl;
-  const [selectedReview, setSelectedReview] = useState<GoogleReviewItem | null>(null);
+  // Key of the card (${id}-${index}) whose full review is shown inline; null = none.
+  const [expandedKey, setExpandedKey] = useState<string | null>(null);
+
+  // While a review is open the marquee is paused. Any click/tap outside that card
+  // (or pressing Escape) collapses it, which resumes the marquee.
+  useEffect(() => {
+    if (!expandedKey) return;
+
+    const handlePointerDown = (e: PointerEvent) => {
+      const card = (e.target as Element | null)?.closest?.("[data-review-card]");
+      if (card?.getAttribute("data-review-card") !== expandedKey) {
+        setExpandedKey(null);
+      }
+    };
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setExpandedKey(null);
+    };
+
+    document.addEventListener("pointerdown", handlePointerDown);
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("pointerdown", handlePointerDown);
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [expandedKey]);
   const activeReviews = reviews.length > 0 ? reviews : DEFAULT_REVIEWS;
   const marqueeReviews = [...activeReviews, ...activeReviews];
 
@@ -61,10 +85,10 @@ export function GoogleReviews({
           <div className="inline-flex flex-wrap items-center justify-center bg-white border border-[#E5E7EB] rounded-xl shadow-xs px-3.5 sm:px-4 py-2 gap-3 sm:gap-3.5">
             <div className="flex items-center gap-2 pr-3.5 border-r border-[#E5E7EB]">
               <GoogleGIcon className="w-5 h-5" />
-              <span className="text-sm font-semibold text-[#0F1117]">Reviews</span>
+              <span className="text-sm font-semibold text-[#0E0F09]">Reviews</span>
             </div>
             <div className="flex items-center gap-2.5">
-              <span className="text-xl font-bold text-[#0F1117] leading-none">
+              <span className="text-xl font-bold text-[#0E0F09] leading-none">
                 {resolvedRating || "4.8"}
               </span>
               <div className="flex flex-col">
@@ -86,10 +110,19 @@ export function GoogleReviews({
           <div className="absolute left-0 top-0 bottom-0 w-6 sm:w-12 bg-gradient-to-r from-[#F7F8FC] to-transparent z-10 pointer-events-none" />
           <div className="absolute right-0 top-0 bottom-0 w-6 sm:w-12 bg-gradient-to-l from-[#F7F8FC] to-transparent z-10 pointer-events-none" />
 
-          <div className="flex gap-3.5 sm:gap-5 w-max animate-marquee hover:[animation-play-state:paused] py-2">
-            {marqueeReviews.map((rev, index) => (
+          <div
+            className="flex items-start gap-3.5 sm:gap-5 w-max animate-marquee hover:[animation-play-state:paused] py-2"
+            // Hold the marquee still while a review is open so it doesn't scroll away mid-read.
+            style={expandedKey ? { animationPlayState: "paused" } : undefined}
+          >
+            {marqueeReviews.map((rev, index) => {
+              const cardKey = `${rev.id}-${index}`;
+              const isExpanded = expandedKey === cardKey;
+              const isLong = (rev.comment?.length ?? 0) > 110;
+              return (
               <div
-                key={`${rev.id}-${index}`}
+                key={cardKey}
+                data-review-card={cardKey}
                 className="w-[260px] sm:w-[310px] shrink-0 bg-white rounded-2xl p-4 sm:p-5 border border-[#E5E7EB] shadow-2xs hover:shadow-md transition-all flex flex-col justify-between select-none"
               >
                 <div>
@@ -116,7 +149,7 @@ export function GoogleReviews({
                       </div>
 
                       <div className="min-w-0 flex-1">
-                        <h4 className="text-sm font-bold text-[#0F1117] truncate">
+                        <h4 className="text-sm font-bold text-[#0E0F09] truncate">
                           {rev.name}
                         </h4>
                         <div className="flex items-center gap-1 text-[11px] text-[#6B7280]">
@@ -139,17 +172,26 @@ export function GoogleReviews({
                     ))}
                   </div>
 
-                  <p className="text-[14px] text-[#555555] leading-relaxed line-clamp-3 font-normal">
+                  <p
+                    className={`text-[14px] text-[#555555] leading-relaxed font-normal ${
+                      isExpanded ? "" : "line-clamp-3 min-h-[4.875em]"
+                    }`}
+                  >
                     {rev.comment}
                   </p>
 
+                  {/* Kept (invisible) on short reviews so every collapsed card has the same height */}
                   <button
                     type="button"
-                    onClick={() => setSelectedReview(rev)}
-                    className="text-[11px] font-semibold text-[#1A73E8] hover:underline flex items-center gap-1 mt-2 cursor-pointer"
+                    onClick={() => setExpandedKey(isExpanded ? null : cardKey)}
+                    aria-expanded={isExpanded}
+                    aria-hidden={!isLong}
+                    disabled={!isLong}
+                    tabIndex={isLong ? 0 : -1}
+                    className={`${isLong ? "" : "invisible"} text-[11px] font-semibold text-[#1A73E8] hover:underline flex items-center gap-1 mt-2 cursor-pointer`}
                   >
-                    <span>Read more</span>
-                    <span className="text-[8px]">▼</span>
+                    <span>{isExpanded ? "Show less" : "Read more"}</span>
+                    <span className="text-[8px]">{isExpanded ? "▲" : "▼"}</span>
                   </button>
                 </div>
 
@@ -158,7 +200,8 @@ export function GoogleReviews({
                   <span>Posted on Google</span>
                 </div>
               </div>
-            ))}
+              );
+            })}
           </div>
         </div>
 
@@ -168,7 +211,7 @@ export function GoogleReviews({
             href={resolvedReviewUrl || "https://google.com"}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2.5 px-6 py-2.5 rounded-full bg-white border border-[#E5E7EB] hover:border-neutral-400 hover:bg-[#F8F9FB] text-[15px] font-semibold text-[#0F1117] shadow-xs hover:shadow-md transition-all cursor-pointer active:scale-95"
+            className="inline-flex items-center gap-2.5 px-6 py-2.5 rounded-full bg-white border border-[#E5E7EB] hover:border-neutral-400 hover:bg-[#F8F9FB] text-[15px] font-semibold text-[#0E0F09] shadow-xs hover:shadow-md transition-all cursor-pointer active:scale-95"
           >
             <GoogleGIcon className="w-4 h-4" />
             <span>Write a Review on Google</span>
@@ -176,66 +219,6 @@ export function GoogleReviews({
         </div>
       </div>
 
-      {/* Read More Modal */}
-      {selectedReview && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-xs font-sans">
-          <div className="relative w-full max-w-md bg-white rounded-2xl p-6 shadow-2xl border border-neutral-200 space-y-4">
-            <button
-              type="button"
-              onClick={() => setSelectedReview(null)}
-              className="absolute top-4 right-4 w-8 h-8 rounded-full bg-neutral-100 hover:bg-neutral-200 text-[#0F1117] flex items-center justify-center transition-colors cursor-pointer"
-            >
-              <X className="w-4 h-4" />
-            </button>
-
-            <div className="flex items-center gap-3">
-              {selectedReview.avatarUrl ? (
-                <img
-                  src={selectedReview.avatarUrl}
-                  alt={selectedReview.name}
-                  className="w-11 h-11 rounded-full object-cover shadow-xs"
-                />
-              ) : (
-                <div
-                  className="w-11 h-11 rounded-full flex items-center justify-center text-white text-sm font-bold shadow-xs"
-                  style={{ backgroundColor: selectedReview.bgColor || "#4285F4" }}
-                >
-                  {selectedReview.initials}
-                </div>
-              )}
-              <div>
-                <h4 className="text-base font-bold text-[#0F1117]">{selectedReview.name}</h4>
-                <div className="flex items-center gap-1.5 text-xs text-[#6B7280]">
-                  <GoogleGIcon className="w-3.5 h-3.5" />
-                  <span>{selectedReview.reviewDate || "Google Review"}</span>
-                </div>
-              </div>
-            </div>
-
-            <div className="flex items-center gap-0.5">
-              {[...Array(Math.min(5, Math.max(1, selectedReview.rating)))].map((_, i) => (
-                <Star key={i} className="w-4 h-4 fill-[#F59E0B] text-[#F59E0B]" />
-              ))}
-            </div>
-
-            <p className="text-sm text-[#555555] leading-relaxed">{selectedReview.comment}</p>
-
-            <div className="pt-3 border-t border-neutral-100 flex items-center justify-between text-xs text-[#6B7280]">
-              <div className="flex items-center gap-1.5">
-                <GoogleGIcon className="w-3.5 h-3.5" />
-                <span>Posted on Google</span>
-              </div>
-              <button
-                type="button"
-                onClick={() => setSelectedReview(null)}
-                className="px-4 py-1.5 rounded-full bg-[#0F1117] hover:bg-[#ED1B23] text-white font-semibold text-xs transition-colors cursor-pointer"
-              >
-                Close
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
     </section>
   );
 }

@@ -43,7 +43,7 @@ export function Products() {
           <div
             key={`${item.id}-${index}`}
             onClick={() => scrollToProductCard(item.id)}
-            className="w-[180px] sm:w-[210px] shrink-0 bg-white rounded-xl p-2 sm:p-2.5 border border-[#E5E7EB] hover:border-[#ED1B23]/40 hover:bg-[#F8F9FB] shadow-2xs hover:shadow-md transition-all flex items-center gap-2.5 sm:gap-3 cursor-pointer select-none group"
+            className="w-[180px] sm:w-[210px] shrink-0 bg-white rounded-xl p-2 sm:p-2.5 border border-[#E5E7EB] hover:border-[#CC0001]/40 hover:bg-[#F8F9FB] shadow-2xs hover:shadow-md transition-all flex items-center gap-2.5 sm:gap-3 cursor-pointer select-none group"
           >
             {/* Small Product PNG Image */}
             <img
@@ -55,7 +55,7 @@ export function Products() {
 
             {/* Product Title & Starting Price */}
             <div className="flex flex-col justify-center min-w-0 flex-1">
-              <h3 className="text-xs sm:text-sm font-bold text-[#0F1117] group-hover:text-[#ED1B23] transition-colors whitespace-nowrap truncate">
+              <h3 className="text-xs sm:text-sm font-bold text-[#0E0F09] group-hover:text-[#CC0001] transition-colors whitespace-nowrap truncate">
                 {item.name}
               </h3>
               <p className="text-[10px] sm:text-[11px] font-medium text-[#6B7280] whitespace-nowrap truncate">

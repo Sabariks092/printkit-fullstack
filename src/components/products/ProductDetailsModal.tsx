@@ -27,7 +27,7 @@ export function ProductDetailsModal({
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0F1117]/70 backdrop-blur-sm animate-fade-in font-sans">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0E0F09]/70 backdrop-blur-sm animate-fade-in font-sans">
       <div className="relative w-full max-w-xl bg-white rounded-3xl shadow-2xl border border-neutral-200 overflow-hidden flex flex-col max-h-[90vh]">
         {/* Header Bar */}
         <div className="relative w-full h-44 sm:h-52 bg-neutral-100 shrink-0">
@@ -36,20 +36,20 @@ export function ProductDetailsModal({
             alt={product.name}
             className="w-full h-full object-cover"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#0E0F09]/80 via-[#0E0F09]/30 to-transparent" />
 
           {/* Close Button */}
           <button
             type="button"
             onClick={onClose}
-            className="absolute top-4 right-4 z-10 w-9 h-9 rounded-full bg-black/60 hover:bg-black text-white flex items-center justify-center transition-all cursor-pointer"
+            className="absolute top-4 right-4 z-10 w-9 h-9 rounded-full bg-[#0E0F09]/60 hover:bg-[#0E0F09] text-white flex items-center justify-center transition-all cursor-pointer"
           >
             <FontAwesomeIcon icon={faXmark} className="w-4 h-4" />
           </button>
 
           {/* Title & Badge */}
           <div className="absolute bottom-4 left-5 right-5 text-white">
-            <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#ED1B23] text-[10px] font-extrabold uppercase tracking-wider mb-1">
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#CC0001] text-[10px] font-extrabold uppercase tracking-wider mb-1">
               <FontAwesomeIcon icon={faStar} className="w-2.5 h-2.5" />
               {product.category}
             </span>
@@ -67,13 +67,13 @@ export function ProductDetailsModal({
               <span className="text-[10px] font-bold text-[#6B7280] uppercase tracking-wider block">
                 Selected Specification Estimate
               </span>
-              <span className="text-2xl font-black text-[#ED1B23]">
+              <span className="text-2xl font-black text-[#CC0001]">
                 {currentPrice}
               </span>
             </div>
             <div className="text-right">
-              <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#0F1117] bg-white px-3 py-1 rounded-full border border-neutral-200 shadow-xs">
-                <FontAwesomeIcon icon={faTruckFast} className="text-[#ED1B23] w-3 h-3" />
+              <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#0E0F09] bg-white px-3 py-1 rounded-full border border-neutral-200 shadow-xs">
+                <FontAwesomeIcon icon={faTruckFast} className="text-[#CC0001] w-3 h-3" />
                 Fast 24-48h Dispatch
               </span>
             </div>
@@ -82,8 +82,8 @@ export function ProductDetailsModal({
           {/* Detailed Points (No Inputs) */}
           <div className="space-y-4">
             <div className="space-y-1.5">
-              <h4 className="text-xs font-bold text-[#0F1117] uppercase tracking-wider flex items-center gap-1.5">
-                <FontAwesomeIcon icon={faInfoCircle} className="text-[#ED1B23] w-3.5 h-3.5" />
+              <h4 className="text-xs font-bold text-[#0E0F09] uppercase tracking-wider flex items-center gap-1.5">
+                <FontAwesomeIcon icon={faInfoCircle} className="text-[#CC0001] w-3.5 h-3.5" />
                 Product Overview
               </h4>
               <p className="text-xs text-[#555555] leading-relaxed font-medium">
@@ -95,18 +95,18 @@ export function ProductDetailsModal({
 
             {/* Complete Specifications Points */}
             <div className="space-y-2">
-              <h4 className="text-xs font-bold text-[#0F1117] uppercase tracking-wider">
+              <h4 className="text-xs font-bold text-[#0E0F09] uppercase tracking-wider">
                 Full Specifications & Features
               </h4>
-              <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-[#0F1117]">
+              <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-[#0E0F09]">
                 {product.attributes.map((attr) => (
                   <li key={attr.key} className="flex items-start gap-2 p-2.5 rounded-xl bg-[#F8F9FB] border border-[#E5E7EB]">
-                    <FontAwesomeIcon icon={faCheckCircle} className="text-[#ED1B23] w-3.5 h-3.5 mt-0.5 shrink-0" />
+                    <FontAwesomeIcon icon={faCheckCircle} className="text-[#CC0001] w-3.5 h-3.5 mt-0.5 shrink-0" />
                     <div>
                       <span className="font-bold block text-[11px] text-[#6B7280] uppercase">
                         {attr.name}
                       </span>
-                      <span className="font-semibold text-xs text-[#0F1117]">
+                      <span className="font-semibold text-xs text-[#0E0F09]">
                         {attr.options ? attr.options.join(", ") : "Customizable"}
                       </span>
                     </div>
@@ -123,15 +123,15 @@ export function ProductDetailsModal({
               </div>
               <ul className="text-xs text-neutral-300 space-y-1 font-medium">
                 <li className="flex items-center gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#ED1B23]" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#CC0001]" />
                   100% HD Color Calibration & Crisp Vector Printing
                 </li>
                 <li className="flex items-center gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#ED1B23]" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#CC0001]" />
                   Scratch-Resistant & Weatherproof Laminations
                 </li>
                 <li className="flex items-center gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#ED1B23]" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#CC0001]" />
                   Dedicated Graphic Designer Proof Review Before Print
                 </li>
               </ul>
@@ -144,14 +144,14 @@ export function ProductDetailsModal({
           <button
             type="button"
             onClick={onClose}
-            className="px-5 py-3 rounded-full border border-[#E5E7EB] text-[#0F1117] hover:bg-[#E5E7EB] font-semibold uppercase text-xs transition-all cursor-pointer"
+            className="px-5 py-3 rounded-full border border-[#E5E7EB] text-[#0E0F09] hover:bg-[#E5E7EB] font-semibold uppercase text-xs transition-all cursor-pointer"
           >
             Close
           </button>
           <button
             type="button"
             onClick={onOrderNow}
-            className="px-6 py-3 rounded-full bg-[#ED1B23] hover:bg-[#C51017] active:bg-[#A30D13] text-white font-bold uppercase text-xs shadow-md transition-all flex items-center gap-2.5 cursor-pointer"
+            className="px-6 py-3 rounded-full bg-[#CC0001] hover:bg-[#A80001] active:bg-[#8A0001] text-white font-bold uppercase text-xs shadow-md transition-all flex items-center gap-2.5 cursor-pointer"
           >
             <FontAwesomeIcon icon={faWhatsapp} className="text-xl sm:text-2xl text-white shrink-0" />
             <span>Order Now</span>

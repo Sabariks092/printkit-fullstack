@@ -13,15 +13,15 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
 
     const variantStyles = {
       primary:
-        "bg-[#ED1B23] text-white hover:bg-[#C51017] active:bg-[#A30D13] shadow-sm border border-transparent",
+        "bg-[#CC0001] text-white hover:bg-[#A80001] active:bg-[#8A0001] shadow-sm border border-transparent",
       secondary:
-        "bg-[#F8F9FB] text-[#0F1117] hover:bg-[#E5E7EB] border border-[#E5E7EB] hover:border-[#D1D5DB]",
+        "bg-[#F8F9FB] text-[#0E0F09] hover:bg-[#E5E7EB] border border-[#E5E7EB] hover:border-[#D1D5DB]",
       outline:
-        "bg-white text-[#0F1117] border border-[#D1D5DB] hover:bg-[#F8F9FB] hover:border-[#0F1117]",
+        "bg-white text-[#0E0F09] border border-[#D1D5DB] hover:bg-[#F8F9FB] hover:border-[#0E0F09]",
       darkOutline:
-        "bg-transparent text-[#0F1117] border-2 border-[#0F1117] hover:bg-[#0F1117] hover:text-white",
+        "bg-transparent text-[#0E0F09] border-2 border-[#0E0F09] hover:bg-[#0E0F09] hover:text-white",
       ghost:
-        "bg-transparent text-[#ED1B23] hover:bg-[#FCD6D8] border border-transparent",
+        "bg-transparent text-[#CC0001] hover:bg-[#FCD6D8] border border-transparent",
     };
 
     const sizeStyles = {

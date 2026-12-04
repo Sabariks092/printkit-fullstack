@@ -53,7 +53,7 @@ const Price = ({ dark = false, compact = false }) => (
       ₹1,200
     </span>
 
-    <span className="text-[10px] font-bold text-red-600">38% OFF</span>
+    <span className="text-[10px] font-bold text-[#CC0001]">38% OFF</span>
   </div>
 );
 
@@ -90,7 +90,7 @@ const CartButton = ({ children = "Add to Cart", dark = false }) => (
     className={`flex min-h-10 items-center justify-center gap-2 rounded-xl px-4 text-xs font-bold transition ${
       dark
         ? "bg-white text-slate-950 hover:bg-slate-100"
-        : "bg-red-600 text-white hover:bg-red-700"
+        : "bg-[#CC0001] text-white hover:bg-[#A80001]"
     }`}
   >
     <ShoppingCart size={15} />
@@ -175,7 +175,7 @@ export default function ProductCardShowcase() {
       {/* Showcase Header */}
       <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="mb-1 text-[10px] font-bold uppercase tracking-[0.25em] text-red-600">
+          <p className="mb-1 text-[10px] font-bold uppercase tracking-[0.25em] text-[#CC0001]">
             UI / UX Exploration
           </p>
 
@@ -244,7 +244,7 @@ export default function ProductCardShowcase() {
           <div className="p-5 pt-2">
             <div className="flex items-center justify-between">
               <h3 className="font-black">{product.name}</h3>
-              <span className="rounded-full bg-red-50 px-2 py-1 text-[9px] font-bold text-red-600">
+              <span className="rounded-full bg-red-50 px-2 py-1 text-[9px] font-bold text-[#CC0001]">
                 BEST SELLER
               </span>
             </div>
@@ -287,7 +287,7 @@ export default function ProductCardShowcase() {
                 <Quantity />
               </div>
 
-              <button className="mt-3 flex h-10 w-full items-center justify-center rounded-xl bg-red-600 text-xs font-bold text-white">
+              <button className="mt-3 flex h-10 w-full items-center justify-center rounded-xl bg-[#CC0001] text-xs font-bold text-white">
                 <ShoppingCart size={14} className="mr-2" />
                 Add
               </button>
@@ -332,7 +332,7 @@ export default function ProductCardShowcase() {
         ===================================================== */}
         <CardShell number="05">
           <div className="relative p-4">
-            <div className="absolute left-6 top-6 z-10 rounded-lg bg-red-600 px-3 py-1 text-[10px] font-black text-white">
+            <div className="absolute left-6 top-6 z-10 rounded-lg bg-[#CC0001] px-3 py-1 text-[10px] font-black text-white">
               -38%
             </div>
 
@@ -405,7 +405,7 @@ export default function ProductCardShowcase() {
               <div className="min-w-0 flex-1">
                 <div className="flex justify-between">
                   <h3 className="font-black">{product.name}</h3>
-                  <span className="text-lg font-black text-red-600">₹750</span>
+                  <span className="text-lg font-black text-[#CC0001]">₹750</span>
                 </div>
 
                 <p className="mt-1 text-[10px] text-slate-500">
@@ -500,7 +500,7 @@ export default function ProductCardShowcase() {
         ===================================================== */}
         <CardShell number="10">
           <div className="grid min-h-[260px] grid-cols-[1.25fr_0.75fr]">
-            <div className="bg-red-600 p-6 text-white">
+            <div className="bg-[#CC0001] p-6 text-white">
               <span className="rounded bg-white/15 px-2 py-1 text-[9px] font-bold">
                 BEST SELLER
               </span>
@@ -701,7 +701,7 @@ export default function ProductCardShowcase() {
                 <div className="flex justify-between">
                   <div>
                     <div className="flex gap-1">
-                      <span className="rounded bg-red-600 px-1.5 py-1 text-[8px] font-bold text-white">
+                      <span className="rounded bg-[#CC0001] px-1.5 py-1 text-[8px] font-bold text-white">
                         BEST SELLER
                       </span>
                       <span className="rounded bg-slate-100 px-1.5 py-1 text-[8px] font-bold">
@@ -740,7 +740,7 @@ export default function ProductCardShowcase() {
 
             <div className="flex flex-col justify-between p-5 pl-1">
               <div>
-                <span className="inline-flex rounded-md bg-red-600 px-2 py-1 text-[9px] font-black text-white">
+                <span className="inline-flex rounded-md bg-[#CC0001] px-2 py-1 text-[9px] font-black text-white">
                   -38%
                 </span>
 
@@ -943,7 +943,7 @@ export default function ProductCardShowcase() {
             <div className="relative m-4 overflow-hidden rounded-xl bg-red-100">
               <ProductImage className="h-full opacity-90" />
 
-              <span className="absolute left-3 top-3 rounded-md bg-white px-2 py-1 text-[9px] font-bold text-red-600">
+              <span className="absolute left-3 top-3 rounded-md bg-white px-2 py-1 text-[9px] font-bold text-[#CC0001]">
                 New
               </span>
             </div>
@@ -972,7 +972,7 @@ export default function ProductCardShowcase() {
         {/* =====================================================
             22 — BLACK PREMIUM
         ===================================================== */}
-        <CardShell number="22" className="bg-black">
+        <CardShell number="22" className="bg-[#0E0F09]">
           <div className="relative min-h-[260px] p-5 text-white">
             <div className="flex justify-between">
               <div>

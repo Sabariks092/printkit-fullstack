@@ -5,6 +5,7 @@ import { CheckCircle2 } from "lucide-react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faWhatsapp } from "@fortawesome/free-brands-svg-icons";
 import { Product } from "../../data/products";
+import { shortDescription } from "../../utils/text";
 import { getProductImage } from "../../utils/productImages";
 import { openWhatsAppOrder } from "../../utils/whatsapp";
 
@@ -61,7 +62,7 @@ export function CardType6ContactQuote({ product, whatsappNumber, onContactProduc
     <div
       id={`product-card-${product.id}`}
       ref={cardRef}
-      className={`group relative flex flex-col bg-white rounded-2xl border border-[#E2E8F0] shadow-[0_2px_10px_rgba(15,23,42,0.04)] hover:shadow-[0_14px_32px_rgba(15,23,42,0.09)] hover:border-[#ED1B23]/40 transition-all duration-300 overflow-hidden font-sans ${
+      className={`group relative flex flex-col bg-white rounded-2xl border border-[#E2E8F0] shadow-[0_2px_10px_rgba(15,23,42,0.04)] hover:shadow-[0_14px_32px_rgba(15,23,42,0.09)] hover:border-[#CC0001]/40 transition-all duration-300 overflow-hidden font-sans ${
         isGlittering ? "animate-card-glitter" : ""
       }`}
     >
@@ -85,12 +86,12 @@ export function CardType6ContactQuote({ product, whatsappNumber, onContactProduc
       <div className="p-4 sm:p-5 flex flex-col flex-1 gap-3.5 sm:gap-4">
         {/* Title & Subtitle */}
         <div className="space-y-1">
-          <h3 className="text-[18px] font-extrabold text-[#0F1117] leading-snug tracking-tight group-hover:text-[#ED1B23] transition-colors">
+          <h3 className="text-[17px] font-semibold text-[#3A3B35] leading-snug tracking-tight group-hover:text-[#CC0001] transition-colors">
             {product.name}
           </h3>
           {product.description && (
             <p className="text-[12px] text-[#64748B] leading-relaxed line-clamp-1">
-              {product.description}
+              {shortDescription(product.description)}
             </p>
           )}
         </div>
@@ -107,15 +108,15 @@ export function CardType6ContactQuote({ product, whatsappNumber, onContactProduc
           ) : (
             <ul className="text-xs text-[#334155] space-y-1.5 font-medium">
               <li className="flex items-center gap-2">
-                <CheckCircle2 className="w-3.5 h-3.5 text-[#ED1B23] shrink-0" />
+                <CheckCircle2 className="w-3.5 h-3.5 text-[#CC0001] shrink-0" />
                 <span>Custom sizes &amp; premium stocks</span>
               </li>
               <li className="flex items-center gap-2">
-                <CheckCircle2 className="w-3.5 h-3.5 text-[#ED1B23] shrink-0" />
+                <CheckCircle2 className="w-3.5 h-3.5 text-[#CC0001] shrink-0" />
                 <span>Volume &amp; corporate pricing</span>
               </li>
               <li className="flex items-center gap-2">
-                <CheckCircle2 className="w-3.5 h-3.5 text-[#ED1B23] shrink-0" />
+                <CheckCircle2 className="w-3.5 h-3.5 text-[#CC0001] shrink-0" />
                 <span>Fast 24-hour digital proof</span>
               </li>
             </ul>
@@ -128,7 +129,7 @@ export function CardType6ContactQuote({ product, whatsappNumber, onContactProduc
             <span className="text-[10px] font-semibold text-[#64748B] uppercase tracking-wider block">
               Pricing
             </span>
-            <span className="inline-block mt-0.5 text-[18px] font-black text-[#ED1B23] tracking-tight leading-none">
+            <span className="inline-block mt-0.5 text-[18px] font-bold text-[#CC0001] tracking-tight leading-none">
               Custom Quote
             </span>
           </div>
@@ -136,9 +137,9 @@ export function CardType6ContactQuote({ product, whatsappNumber, onContactProduc
           <button
             type="button"
             onClick={triggerGlitterAndOrder}
-            className="px-4 sm:px-5 py-2.5 rounded-xl bg-[#ED1B23] hover:bg-[#C51017] active:bg-[#A30D13] active:scale-[0.98] text-white font-bold text-xs shadow-sm shadow-[#ED1B23]/20 hover:shadow-md transition-all flex items-center justify-center gap-1.5 cursor-pointer shrink-0 whitespace-nowrap"
+            className="px-5 sm:px-6 py-3 rounded-full bg-[#CC0001] hover:bg-[#A80001] active:bg-[#8A0001] active:scale-[0.98] text-white font-medium text-[14px] shadow-sm shadow-[#CC0001]/20 hover:shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer shrink-0 whitespace-nowrap"
           >
-            <FontAwesomeIcon icon={faWhatsapp} className="text-sm shrink-0" />
+            <FontAwesomeIcon icon={faWhatsapp} className="text-xl shrink-0" />
             <span>Get Quote</span>
           </button>
         </div>

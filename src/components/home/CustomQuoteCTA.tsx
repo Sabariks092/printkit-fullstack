@@ -22,8 +22,8 @@ export function CustomQuoteCTA() {
           style={{ backgroundImage: `url('/bg/ChatGPT Image Aug 12, 2026, 05_14_25 PM.png')` }}
         >
           {/* Multi-Layer Dark Gradient Masks for Ultra Crisp Typography & Luxury Vibe */}
-          <div className="absolute inset-0 bg-gradient-to-r from-[#0F1117] via-[#0F1117]/95 sm:via-[#0F1117]/90 to-[#0F1117]/60 pointer-events-none" />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#0F1117] via-transparent to-[#0F1117]/50 pointer-events-none" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#0E0F09] via-[#0E0F09]/95 sm:via-[#0E0F09]/90 to-[#0E0F09]/60 pointer-events-none" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#0E0F09] via-transparent to-[#0E0F09]/50 pointer-events-none" />
 
           {/* Content Wrapper */}
           <div className="relative z-10 p-8 sm:p-12 lg:p-16 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
@@ -34,7 +34,7 @@ export function CustomQuoteCTA() {
               {/* Heading (Tag removed as requested) */}
               <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight leading-[1.15]">
                 Need Custom Dimensions or <br className="hidden sm:block" />
-                <span className="text-[#ED1B23] drop-shadow-[0_2px_12px_rgba(237, 27, 35,0.5)]">
+                <span className="text-[#CC0001] drop-shadow-[0_2px_12px_rgba(204,0,1,0.5)]">
                   Urgent Same-Day Printing?
                 </span>
               </h2>
@@ -47,17 +47,17 @@ export function CustomQuoteCTA() {
               {/* Feature Chips Row */}
               <div className="flex flex-wrap justify-center lg:justify-start gap-3 pt-2">
                 <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-white/10 border border-white/15 text-slate-200 text-xs font-semibold backdrop-blur-md">
-                  <Zap className="w-3.5 h-3.5 text-[#ED1B23]" />
+                  <Zap className="w-3.5 h-3.5 text-[#CC0001]" />
                   <span>Same-Day Production</span>
                 </div>
 
                 <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-white/10 border border-white/15 text-slate-200 text-xs font-semibold backdrop-blur-md">
-                  <ShieldCheck className="w-3.5 h-3.5 text-[#ED1B23]" />
+                  <ShieldCheck className="w-3.5 h-3.5 text-[#CC0001]" />
                   <span>100% Pantone Spot Match</span>
                 </div>
 
                 <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-white/10 border border-white/15 text-slate-200 text-xs font-semibold backdrop-blur-md">
-                  <Layers className="w-3.5 h-3.5 text-[#ED1B23]" />
+                  <Layers className="w-3.5 h-3.5 text-[#CC0001]" />
                   <span>Volume Bulk Discounts</span>
                 </div>
               </div>
@@ -71,7 +71,7 @@ export function CustomQuoteCTA() {
               <a href="#contact" className="w-full">
                 <button
                   type="button"
-                  className="w-full relative overflow-hidden group px-8 py-4 rounded-xl bg-[#ED1B23] hover:bg-[#C51017] text-white font-extrabold text-sm shadow-xl shadow-[#ED1B23]/30 transition-all flex items-center justify-center gap-3 cursor-pointer active:scale-95"
+                  className="w-full relative overflow-hidden group px-8 py-4 rounded-xl bg-[#CC0001] hover:bg-[#A80001] text-white font-extrabold text-sm shadow-xl shadow-[#CC0001]/30 transition-all flex items-center justify-center gap-3 cursor-pointer active:scale-95"
                 >
                   <div className="absolute inset-0 -translate-x-full group-hover:animate-[shimmer_1.5s_infinite] bg-gradient-to-r from-transparent via-white/30 to-transparent pointer-events-none" />
                   <Printer className="w-4 h-4 shrink-0" />

@@ -7,8 +7,8 @@ export interface BadgeProps extends React.HTMLAttributes<HTMLSpanElement> {
 
 export const Badge = ({ className = "", variant = "brand", children, ...props }: BadgeProps) => {
   const variantStyles = {
-    brand: "bg-[#FCD6D8] text-[#ED1B23] border-[#ED1B23]/20",
-    neutral: "bg-[#F3F4F6] text-[#0F1117] border-[#E5E7EB]",
+    brand: "bg-[#FCD6D8] text-[#CC0001] border-[#CC0001]/20",
+    neutral: "bg-[#F3F4F6] text-[#0E0F09] border-[#E5E7EB]",
     success: "bg-emerald-50 text-[#247A45] border-emerald-200",
     warning: "bg-amber-50 text-[#B77900] border-amber-200",
     info: "bg-sky-50 text-[#315E8C] border-sky-200",

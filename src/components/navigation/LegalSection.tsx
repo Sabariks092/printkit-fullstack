@@ -9,8 +9,8 @@ export function LegalSection() {
           
           {/* Terms & Conditions */}
           <div className="space-y-4">
-            <h3 className="text-sm font-bold text-[#0F1117] uppercase tracking-wider flex items-center gap-2">
-              <Scale className="w-3.5 h-3.5 text-[#ED1B23]" />
+            <h3 className="text-sm font-bold text-[#0E0F09] uppercase tracking-wider flex items-center gap-2">
+              <Scale className="w-3.5 h-3.5 text-[#CC0001]" />
               Terms &amp; Conditions
             </h3>
             <div className="text-sm leading-relaxed space-y-2.5">
@@ -31,8 +31,8 @@ export function LegalSection() {
 
           {/* Privacy Policy */}
           <div className="space-y-4">
-            <h3 className="text-sm font-bold text-[#0F1117] uppercase tracking-wider flex items-center gap-2">
-              <ShieldAlert className="w-3.5 h-3.5 text-[#ED1B23]" />
+            <h3 className="text-sm font-bold text-[#0E0F09] uppercase tracking-wider flex items-center gap-2">
+              <ShieldAlert className="w-3.5 h-3.5 text-[#CC0001]" />
               Privacy Policy
             </h3>
             <div className="text-sm leading-relaxed space-y-2.5">

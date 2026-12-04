@@ -130,7 +130,7 @@ export function CloudinaryUploader({
               type="button"
               onClick={() => onChange("", "")}
               title="Remove image"
-              className="absolute top-2 right-2 w-7 h-7 rounded-full bg-white/95 hover:bg-[#ED1B23] text-[#334155] hover:text-white border border-[#E2E8F0] hover:border-[#ED1B23] shadow-sm flex items-center justify-center transition-colors cursor-pointer"
+              className="absolute top-2 right-2 w-7 h-7 rounded-full bg-white/95 hover:bg-[#CC0001] text-[#334155] hover:text-white border border-[#E2E8F0] hover:border-[#CC0001] shadow-sm flex items-center justify-center transition-colors cursor-pointer"
             >
               <X className="w-3.5 h-3.5" />
             </button>
@@ -144,7 +144,7 @@ export function CloudinaryUploader({
 
         {isUploading && (
           <div className="absolute inset-0 bg-white/85 backdrop-blur-xs flex flex-col items-center justify-center text-[#1E293B] gap-2">
-            <Loader2 className="w-6 h-6 animate-spin text-[#ED1B23]" />
+            <Loader2 className="w-6 h-6 animate-spin text-[#CC0001]" />
             <span className="text-xs font-semibold">
               Uploading to Cloudinary...
             </span>
@@ -165,7 +165,7 @@ export function CloudinaryUploader({
           type="button"
           onClick={() => fileInputRef.current?.click()}
           disabled={isUploading}
-          className="px-3 py-2 rounded-lg bg-[#ED1B23] hover:bg-[#C51017] text-white text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer shrink-0 disabled:opacity-60 shadow-2xs"
+          className="px-3 py-2 rounded-lg bg-[#CC0001] hover:bg-[#A80001] text-white text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer shrink-0 disabled:opacity-60 shadow-2xs"
         >
           <Upload className="w-3.5 h-3.5" />
           <span>Upload</span>
@@ -175,7 +175,7 @@ export function CloudinaryUploader({
           type="button"
           onClick={openLibrary}
           title="Choose from Cloudinary Media Library"
-          className="px-2.5 py-2 rounded-lg bg-[#F1F5F9] hover:bg-[#FFF2F2] border border-[#E2E8F0] hover:border-[#ED1B23] text-[#334155] hover:text-[#ED1B23] text-xs font-semibold flex items-center gap-1 transition-colors cursor-pointer shrink-0"
+          className="px-2.5 py-2 rounded-lg bg-[#F1F5F9] hover:bg-[#FFF2F2] border border-[#E2E8F0] hover:border-[#CC0001] text-[#334155] hover:text-[#CC0001] text-xs font-semibold flex items-center gap-1 transition-colors cursor-pointer shrink-0"
         >
           <FolderOpen className="w-3.5 h-3.5" />
           <span className="hidden sm:inline">Library</span>
@@ -186,7 +186,7 @@ export function CloudinaryUploader({
           value={value}
           onChange={(e) => onChange(e.target.value, publicId)}
           placeholder="Or paste image URL (/carousel/... or https://res.cloudinary.com/...)"
-          className="flex-1 min-w-0 px-3 py-2 rounded-lg bg-white border border-[#E2E8F0] text-xs text-[#1E293B] placeholder-[#94A3B8] focus:border-[#ED1B23] outline-none"
+          className="flex-1 min-w-0 px-3 py-2 rounded-lg bg-white border border-[#E2E8F0] text-xs text-[#1E293B] placeholder-[#94A3B8] focus:border-[#CC0001] outline-none"
         />
       </div>
 
@@ -198,7 +198,7 @@ export function CloudinaryUploader({
       )}
 
       {error && (
-        <p className="text-[11px] text-[#ED1B23] font-medium flex items-start gap-1">
+        <p className="text-[11px] text-[#CC0001] font-medium flex items-start gap-1">
           <AlertCircle className="w-3.5 h-3.5 shrink-0 mt-0.5" />
           <span>{error}</span>
         </p>
@@ -226,7 +226,7 @@ export function CloudinaryUploader({
               <button
                 type="button"
                 onClick={() => setLibraryOpen(false)}
-                className="p-1.5 rounded-full bg-white border border-[#E2E8F0] hover:border-[#ED1B23] text-[#475569] hover:text-[#ED1B23] cursor-pointer"
+                className="p-1.5 rounded-full bg-white border border-[#E2E8F0] hover:border-[#CC0001] text-[#475569] hover:text-[#CC0001] cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -238,7 +238,7 @@ export function CloudinaryUploader({
                   Loading Cloudinary assets...
                 </div>
               ) : libraryError ? (
-                <div className="py-8 text-center text-xs text-[#ED1B23] font-semibold">
+                <div className="py-8 text-center text-xs text-[#CC0001] font-semibold">
                   {libraryError}
                 </div>
               ) : libraryAssets.length === 0 ? (
@@ -257,7 +257,7 @@ export function CloudinaryUploader({
                         setUploadedFolder(null);
                         setLibraryOpen(false);
                       }}
-                      className="text-left rounded-xl border border-[#E2E8F0] hover:border-[#ED1B23] overflow-hidden bg-[#F7F8FC] transition-colors cursor-pointer group"
+                      className="text-left rounded-xl border border-[#E2E8F0] hover:border-[#CC0001] overflow-hidden bg-[#F7F8FC] transition-colors cursor-pointer group"
                     >
                       <div className="h-24 bg-white overflow-hidden">
                         <img

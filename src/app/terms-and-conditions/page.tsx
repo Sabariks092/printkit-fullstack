@@ -65,7 +65,7 @@ export default async function TermsAndConditionsPage() {
           {/* Back link */}
           <Link
             href="/"
-            className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-[#475569] hover:text-[#ED1B23] transition-colors"
+            className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-[#475569] hover:text-[#CC0001] transition-colors"
           >
             <ArrowLeft className="w-4 h-4" />
             <span>Back to Home</span>
@@ -73,17 +73,17 @@ export default async function TermsAndConditionsPage() {
 
           {/* Header Card */}
           <div className="bg-white rounded-2xl border border-[#E2E8F0] p-6 sm:p-10 shadow-[0_2px_12px_rgba(15,23,42,0.04)] space-y-3">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FFF2F2] border border-[#FCD6D8] text-[#ED1B23] text-[11px] font-bold uppercase tracking-wider">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FFF2F2] border border-[#FCD6D8] text-[#CC0001] text-[11px] font-bold uppercase tracking-wider">
               <FileText className="w-3.5 h-3.5" />
               <span>Legal &amp; Service Policy</span>
             </div>
-            <h1 className="text-2xl sm:text-4xl font-extrabold text-[#0F1117] tracking-tight">
+            <h1 className="text-2xl sm:text-4xl font-extrabold text-[#0E0F09] tracking-tight">
               Terms &amp; Conditions
             </h1>
             <p className="text-xs sm:text-sm text-[#64748B] leading-relaxed max-w-2xl">
               Please review the terms governing print production, artwork proofing,
               pricing, and doorstep delivery with{" "}
-              <strong className="text-[#0F1117]">
+              <strong className="text-[#0E0F09]">
                 {data.settings.businessName || "PrintKit"}
               </strong>
               .
@@ -95,10 +95,10 @@ export default async function TermsAndConditionsPage() {
             {TERMS_SECTIONS.map((section) => (
               <section key={section.number} className="p-6 sm:p-8 space-y-2.5">
                 <div className="flex items-center gap-3">
-                  <span className="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-[#FFF2F2] border border-[#FCD6D8] text-[#ED1B23] text-xs font-extrabold shrink-0">
+                  <span className="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-[#FFF2F2] border border-[#FCD6D8] text-[#CC0001] text-xs font-extrabold shrink-0">
                     {section.number}
                   </span>
-                  <h2 className="text-base sm:text-lg font-bold text-[#0F1117]">
+                  <h2 className="text-base sm:text-lg font-bold text-[#0E0F09]">
                     {section.title}
                   </h2>
                 </div>
@@ -112,11 +112,11 @@ export default async function TermsAndConditionsPage() {
           {/* Direct Support Card */}
           <div className="bg-[#F4F6FA] rounded-2xl border border-[#E2E8F0] p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
             <div className="space-y-1">
-              <div className="inline-flex items-center gap-1.5 text-xs font-bold text-[#ED1B23] uppercase tracking-wider">
+              <div className="inline-flex items-center gap-1.5 text-xs font-bold text-[#CC0001] uppercase tracking-wider">
                 <ShieldCheck className="w-4 h-4" />
                 <span>Need Assistance?</span>
               </div>
-              <h3 className="text-base sm:text-lg font-bold text-[#0F1117]">
+              <h3 className="text-base sm:text-lg font-bold text-[#0E0F09]">
                 Questions about your order or terms?
               </h3>
               <p className="text-xs sm:text-sm text-[#64748B]">
@@ -129,7 +129,7 @@ export default async function TermsAndConditionsPage() {
                 href={whatsappHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#ED1B23] hover:bg-[#C51017] text-white text-xs sm:text-sm font-bold shadow-sm transition-colors whitespace-nowrap"
+                className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#CC0001] hover:bg-[#A80001] text-white text-xs sm:text-sm font-bold shadow-sm transition-colors whitespace-nowrap"
               >
                 <Phone className="w-4 h-4 shrink-0" />
                 <span>{phone}</span>
@@ -137,7 +137,7 @@ export default async function TermsAndConditionsPage() {
 
               <a
                 href={`mailto:${email}`}
-                className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-white hover:bg-[#FFF2F2] border border-[#E2E8F0] hover:border-[#ED1B23]/40 text-[#0F1117] hover:text-[#ED1B23] text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap"
+                className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-white hover:bg-[#FFF2F2] border border-[#E2E8F0] hover:border-[#CC0001]/40 text-[#0E0F09] hover:text-[#CC0001] text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap"
               >
                 <Mail className="w-4 h-4 shrink-0" />
                 <span>{email}</span>

@@ -63,7 +63,7 @@ export function AdminShell({ username, children }: AdminShellProps) {
             onClick={onClick}
             className={`flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition-all ${
               isActive
-                ? "bg-[#ED1B23] text-white shadow-sm shadow-[#ED1B23]/20"
+                ? "bg-[#CC0001] text-white shadow-sm shadow-[#CC0001]/20"
                 : "text-[#475569] hover:bg-[#F1F5F9] hover:text-[#1E293B]"
             }`}
           >
@@ -102,7 +102,7 @@ export function AdminShell({ username, children }: AdminShellProps) {
           <Link
             href="/"
             target="_blank"
-            className="w-full flex items-center justify-center gap-2 px-3 py-2 rounded-xl bg-white border border-[#E2E8F0] hover:border-[#ED1B23] hover:text-[#ED1B23] text-xs font-semibold text-[#334155] transition-colors"
+            className="w-full flex items-center justify-center gap-2 px-3 py-2 rounded-xl bg-white border border-[#E2E8F0] hover:border-[#CC0001] hover:text-[#CC0001] text-xs font-semibold text-[#334155] transition-colors"
           >
             <ExternalLink className="w-3.5 h-3.5" />
             <span>View Live Storefront</span>
@@ -112,7 +112,7 @@ export function AdminShell({ username, children }: AdminShellProps) {
             type="button"
             onClick={handleLogout}
             disabled={loggingOut}
-            className="w-full flex items-center justify-center gap-2 px-3 py-2 rounded-xl bg-[#FFF2F2] border border-[#FCD6D8] hover:bg-[#ED1B23] hover:border-[#ED1B23] text-xs font-semibold text-[#ED1B23] hover:text-white transition-colors cursor-pointer"
+            className="w-full flex items-center justify-center gap-2 px-3 py-2 rounded-xl bg-[#FFF2F2] border border-[#FCD6D8] hover:bg-[#CC0001] hover:border-[#CC0001] text-xs font-semibold text-[#CC0001] hover:text-white transition-colors cursor-pointer"
           >
             <LogOut className="w-3.5 h-3.5" />
             <span>{loggingOut ? "Signing out..." : `Sign Out (${username})`}</span>
@@ -143,7 +143,7 @@ export function AdminShell({ username, children }: AdminShellProps) {
               <button
                 type="button"
                 onClick={() => setMobileOpen(false)}
-                className="p-1.5 rounded-lg bg-[#F1F5F9] text-[#475569] hover:text-[#ED1B23]"
+                className="p-1.5 rounded-lg bg-[#F1F5F9] text-[#475569] hover:text-[#CC0001]"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -161,7 +161,7 @@ export function AdminShell({ username, children }: AdminShellProps) {
               <button
                 type="button"
                 onClick={handleLogout}
-                className="w-full flex items-center justify-center gap-2 px-3 py-2 rounded-xl bg-[#FFF2F2] border border-[#FCD6D8] text-xs font-semibold text-[#ED1B23]"
+                className="w-full flex items-center justify-center gap-2 px-3 py-2 rounded-xl bg-[#FFF2F2] border border-[#FCD6D8] text-xs font-semibold text-[#CC0001]"
               >
                 <LogOut className="w-3.5 h-3.5" />
                 <span>Sign Out</span>
@@ -200,7 +200,7 @@ export function AdminShell({ username, children }: AdminShellProps) {
             <Link
               href="/"
               target="_blank"
-              className="px-3 py-1.5 rounded-full bg-[#FFF2F2] border border-[#FCD6D8] hover:bg-[#ED1B23] text-xs font-bold text-[#ED1B23] hover:text-white transition-colors flex items-center gap-1.5"
+              className="px-3 py-1.5 rounded-full bg-[#FFF2F2] border border-[#FCD6D8] hover:bg-[#CC0001] text-xs font-bold text-[#CC0001] hover:text-white transition-colors flex items-center gap-1.5"
             >
               <span>Storefront</span>
               <ExternalLink className="w-3.5 h-3.5" />

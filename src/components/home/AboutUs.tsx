@@ -8,14 +8,14 @@ export function AboutUs() {
         
         {/* Section Header with Logo Badge */}
         {/* <div className="flex flex-col items-center text-center max-w-3xl mx-auto space-y-4">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#FFF2F2] border border-[#FCD6D8] text-[#ED1B23] text-xs font-extrabold uppercase tracking-widest shadow-xs">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#FFF2F2] border border-[#FCD6D8] text-[#CC0001] text-xs font-extrabold uppercase tracking-widest shadow-xs">
             <img src="/favicon.png" alt="PrintKit Seal" className="w-4 h-4 object-contain" />
             <span>Official PrintKit Facility</span>
           </div>
 
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#0F1117] tracking-tight leading-[1.15]">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#0E0F09] tracking-tight leading-[1.15]">
             Architects of Precision Printing. <br />
-            <span className="text-[#ED1B23]">Zero Defect Standard.</span>
+            <span className="text-[#CC0001]">Zero Defect Standard.</span>
           </h2>
 
           <p className="text-base text-[#555555] font-medium leading-relaxed">
@@ -38,7 +38,7 @@ export function AboutUs() {
                 </div>
             
             <div className="space-y-3">
-              <h3 className="text-2xl sm:text-3xl font-extrabold text-[#0F1117]">
+              <h3 className="text-2xl sm:text-3xl font-extrabold text-[#0E0F09]">
                 Eliminating Print Guesswork Since Day One.
               </h3>
               <p className="text-sm sm:text-base text-[#555555] leading-relaxed font-normal">
@@ -56,8 +56,8 @@ export function AboutUs() {
                 "Instant Digital Proofing Engine",
                 "Nationwide Safe Transit Packaging",
               ].map((item, idx) => (
-                <div key={idx} className="flex items-center gap-2.5 text-[14px] font-medium text-[#0F1117] bg-[#F8F9FB] p-2.5 rounded-xl border border-[#E5E7EB]">
-                  <CheckCircle2 className="w-4 h-4 text-[#ED1B23] shrink-0" />
+                <div key={idx} className="flex items-center gap-2.5 text-[14px] font-medium text-[#0E0F09] bg-[#F8F9FB] p-2.5 rounded-xl border border-[#E5E7EB]">
+                  <CheckCircle2 className="w-4 h-4 text-[#CC0001] shrink-0" />
                   <span>{item}</span>
                 </div>
               ))}
@@ -67,7 +67,7 @@ export function AboutUs() {
             <div className="pt-2 flex items-center justify-center lg:justify-start gap-4">
               <a
                 href="#contact"
-                className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-[#ED1B23] hover:bg-[#C51017] text-white font-semibold text-sm shadow-lg shadow-[#ED1B23]/25 transition-all cursor-pointer active:scale-95"
+                className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-[#CC0001] hover:bg-[#A80001] text-white font-semibold text-sm shadow-lg shadow-[#CC0001]/25 transition-all cursor-pointer active:scale-95"
               >
                 <span>Partner With Our Print Desk</span>
                 <ArrowRight className="w-4 h-4" />
@@ -81,7 +81,7 @@ export function AboutUs() {
             <div className="grid grid-cols-2 gap-4">
               
               {/* Product 1: Business Cards */}
-              <div className="bg-[#F8F9FB] border border-[#E5E7EB] rounded-2xl p-4 flex flex-col items-center text-center space-y-2 hover:border-[#ED1B23] hover:shadow-xl transition-all duration-300 group">
+              <div className="bg-[#F8F9FB] border border-[#E5E7EB] rounded-2xl p-4 flex flex-col items-center text-center space-y-2 hover:border-[#CC0001] hover:shadow-xl transition-all duration-300 group">
                 <div className="w-full h-32 rounded-xl bg-white  p-2.5 flex items-center justify-center overflow-hidden">
                   <img
                     src="/product-png/business-cards.png"
@@ -89,14 +89,14 @@ export function AboutUs() {
                     className="w-full h-full object-contain group-hover:scale-105 transition-transform"
                   />
                 </div>
-                <h4 className="text-xs sm:text-sm font-medium text-[#0F1117]">Business Cards</h4>
-                <span className="text-[11px] font-medium text-[#ED1B23] bg-[#FFF2F2] px-2.5 py-0.5 rounded-full border border-[#FCD6D8]">
+                <h4 className="text-xs sm:text-sm font-medium text-[#0E0F09]">Business Cards</h4>
+                <span className="text-[11px] font-medium text-[#CC0001] bg-[#FFF2F2] px-2.5 py-0.5 rounded-full border border-[#FCD6D8]">
                   2400 DPI Offset
                 </span>
               </div>
 
               {/* Product 2: Corporate Brochures */}
-              <div className="bg-[#F8F9FB] border border-[#E5E7EB] rounded-2xl p-4 flex flex-col items-center text-center space-y-2 hover:border-[#ED1B23] hover:shadow-xl transition-all duration-300 group">
+              <div className="bg-[#F8F9FB] border border-[#E5E7EB] rounded-2xl p-4 flex flex-col items-center text-center space-y-2 hover:border-[#CC0001] hover:shadow-xl transition-all duration-300 group">
                 <div className="w-full h-32 rounded-xl bg-white  p-2.5 flex items-center justify-center overflow-hidden">
                   <img
                     src="/product-png/brochures.png"
@@ -104,14 +104,14 @@ export function AboutUs() {
                     className="w-full h-full object-contain group-hover:scale-105 transition-transform"
                   />
                 </div>
-                <h4 className="text-xs sm:text-sm font-medium text-[#0F1117]">Corporate Brochures</h4>
-                <span className="text-[11px] font-medium text-[#ED1B23] bg-[#FFF2F2] px-2.5 py-0.5 rounded-full border border-[#FCD6D8]">
+                <h4 className="text-xs sm:text-sm font-medium text-[#0E0F09]">Corporate Brochures</h4>
+                <span className="text-[11px] font-medium text-[#CC0001] bg-[#FFF2F2] px-2.5 py-0.5 rounded-full border border-[#FCD6D8]">
                   Gloss & Matte Proof
                 </span>
               </div>
 
               {/* Product 3: Roll-Up Standees */}
-              <div className="bg-[#F8F9FB] border border-[#E5E7EB] rounded-2xl p-4 flex flex-col items-center text-center space-y-2 hover:border-[#ED1B23] hover:shadow-xl transition-all duration-300 group">
+              <div className="bg-[#F8F9FB] border border-[#E5E7EB] rounded-2xl p-4 flex flex-col items-center text-center space-y-2 hover:border-[#CC0001] hover:shadow-xl transition-all duration-300 group">
                 <div className="w-full h-32 rounded-xl bg-white  p-2.5 flex items-center justify-center overflow-hidden">
                   <img
                     src="/product-png/roll-up-standee.png"
@@ -119,14 +119,14 @@ export function AboutUs() {
                     className="w-full h-full object-contain group-hover:scale-105 transition-transform"
                   />
                 </div>
-                <h4 className="text-xs sm:text-sm font-medium text-[#0F1117]">Roll-Up Standees</h4>
-                <span className="text-[11px] font-medium text-[#ED1B23] bg-[#FFF2F2] px-2.5 py-0.5 rounded-full border border-[#FCD6D8]">
+                <h4 className="text-xs sm:text-sm font-medium text-[#0E0F09]">Roll-Up Standees</h4>
+                <span className="text-[11px] font-medium text-[#CC0001] bg-[#FFF2F2] px-2.5 py-0.5 rounded-full border border-[#FCD6D8]">
                   Aluminium Base
                 </span>
               </div>
 
               {/* Product 4: Flex Banners */}
-              <div className="bg-[#F8F9FB] border border-[#E5E7EB] rounded-2xl p-4 flex flex-col items-center text-center space-y-2 hover:border-[#ED1B23] hover:shadow-xl transition-all duration-300 group">
+              <div className="bg-[#F8F9FB] border border-[#E5E7EB] rounded-2xl p-4 flex flex-col items-center text-center space-y-2 hover:border-[#CC0001] hover:shadow-xl transition-all duration-300 group">
                 <div className="w-full h-32 rounded-xl bg-white p-2.5 flex items-center justify-center overflow-hidden">
                   <img
                     src="/product-png/flex-banners.png"
@@ -134,8 +134,8 @@ export function AboutUs() {
                     className="w-full h-full object-contain group-hover:scale-105 transition-transform"
                   />
                 </div>
-                <h4 className="text-xs sm:text-sm font-medium text-[#0F1117]">Flex Banners</h4>
-                <span className="text-[11px] font-medium text-[#ED1B23] bg-[#FFF2F2] px-2.5 py-0.5 rounded-full border border-[#FCD6D8]">
+                <h4 className="text-xs sm:text-sm font-medium text-[#0E0F09]">Flex Banners</h4>
+                <span className="text-[11px] font-medium text-[#CC0001] bg-[#FFF2F2] px-2.5 py-0.5 rounded-full border border-[#FCD6D8]">
                   Weatherproof Star Flex
                 </span>
               </div>
@@ -149,48 +149,48 @@ export function AboutUs() {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 pt-4">
           
           {/* Card 1: Commercial Printing */}
-          <div className="bg-[#F8F9FB] border border-[#E5E7EB] rounded-2xl p-5 text-center space-y-3 hover:border-[#ED1B23] hover:shadow-xl transition-all duration-300 group">
+          <div className="bg-[#F8F9FB] border border-[#E5E7EB] rounded-2xl p-5 text-center space-y-3 hover:border-[#CC0001] hover:shadow-xl transition-all duration-300 group">
             <div className="w-full h-36 rounded-xl bg-white border border-[#E5E7EB] overflow-hidden flex items-center justify-center p-3 group-hover:scale-[1.02] transition-transform">
               <img src="/print.png" alt="Commercial Printing Services" className="w-full h-full object-contain" />
             </div>
-            <div className="text-2xl font-bold text-[#0F1117]">10M+ Prints</div>
-            <div className="text-sm font-medium text-[#0F1117] capitalize tracking-wider">Commercial Printing</div>
+            <div className="text-2xl font-bold text-[#0E0F09]">10M+ Prints</div>
+            <div className="text-sm font-medium text-[#0E0F09] capitalize tracking-wider">Commercial Printing</div>
             <p className="text-[14px] text-[#6B7280] leading-relaxed">
               Industrial offset & digital printing across 5,000+ corporate accounts.
             </p>
           </div>
 
           {/* Card 2: Large Format Signage */}
-          <div className="bg-[#F8F9FB] border border-[#E5E7EB] rounded-2xl p-5 text-center space-y-3 hover:border-[#ED1B23] hover:shadow-xl transition-all duration-300 group">
+          <div className="bg-[#F8F9FB] border border-[#E5E7EB] rounded-2xl p-5 text-center space-y-3 hover:border-[#CC0001] hover:shadow-xl transition-all duration-300 group">
             <div className="w-full h-36 rounded-xl bg-white border border-[#E5E7EB] overflow-hidden flex items-center justify-center p-3 group-hover:scale-[1.02] transition-transform">
               <img src="/large-format.png" alt="Large Format Outdoor Displays" className="w-full h-full object-contain" />
             </div>
-            <div className="text-2xl font-bold text-[#0F1117]">2400 DPI</div>
-            <div className="text-sm font-medium text-[#0F1117] capitalize tracking-wider">Large Format Signage</div>
+            <div className="text-2xl font-bold text-[#0E0F09]">2400 DPI</div>
+            <div className="text-sm font-medium text-[#0E0F09] capitalize tracking-wider">Large Format Signage</div>
             <p className="text-[14px] text-[#6B7280] leading-relaxed">
               High-resolution flex banners, standees, foam boards & vinyl graphics.
             </p>
           </div>
 
           {/* Card 3: Custom Packaging & Boxes */}
-          <div className="bg-[#F8F9FB] border border-[#E5E7EB] rounded-2xl p-5 text-center space-y-3 hover:border-[#ED1B23] hover:shadow-xl transition-all duration-300 group">
+          <div className="bg-[#F8F9FB] border border-[#E5E7EB] rounded-2xl p-5 text-center space-y-3 hover:border-[#CC0001] hover:shadow-xl transition-all duration-300 group">
             <div className="w-full h-36 rounded-xl bg-white border border-[#E5E7EB] overflow-hidden flex items-center justify-center p-3 group-hover:scale-[1.02] transition-transform">
               <img src="/packaging.png" alt="Custom Packaging & Boxes" className="w-full h-full object-contain" />
             </div>
-            <div className="text-2xl font-bold text-[#0F1117]">24 HR Express</div>
-            <div className="text-sm font-medium text-[#0F1117] capitalize tracking-wider">Custom Packaging</div>
+            <div className="text-2xl font-bold text-[#0E0F09]">24 HR Express</div>
+            <div className="text-sm font-medium text-[#0E0F09] capitalize tracking-wider">Custom Packaging</div>
             <p className="text-[14px] text-[#6B7280] leading-relaxed">
               Precision die-cut boxes, product labels & transit packaging solutions.
             </p>
           </div>
 
           {/* Card 4: Premium Finishes & Proofing */}
-          <div className="bg-[#F8F9FB] border border-[#E5E7EB] rounded-2xl p-5 text-center space-y-3 hover:border-[#ED1B23] hover:shadow-xl transition-all duration-300 group">
+          <div className="bg-[#F8F9FB] border border-[#E5E7EB] rounded-2xl p-5 text-center space-y-3 hover:border-[#CC0001] hover:shadow-xl transition-all duration-300 group">
             <div className="w-full h-36 rounded-xl bg-white border border-[#E5E7EB] overflow-hidden flex items-center justify-center p-3 group-hover:scale-[1.02] transition-transform">
               <img src="/finshes.png" alt="Premium Finishes & Soft Touch Lamination" className="w-full h-full object-contain" />
             </div>
-            <div className="text-2xl font-bold text-[#0F1117]">99.9% Match</div>
-            <div className="text-sm font-medium text-[#0F1117] capitalize tracking-wider">Premium Finishes</div>
+            <div className="text-2xl font-bold text-[#0E0F09]">99.9% Match</div>
+            <div className="text-sm font-medium text-[#0E0F09] capitalize tracking-wider">Premium Finishes</div>
             <p className="text-[14px] text-[#6B7280] leading-relaxed">
               Spot UV, foil stamping, soft-touch matte lamination & Pantone proofing.
             </p>

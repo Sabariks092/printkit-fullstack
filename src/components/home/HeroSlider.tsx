@@ -127,7 +127,7 @@ export function HeroSlider({ slides = DEFAULT_CAROUSEL_SLIDES }: HeroSliderProps
 
   return (
     <section
-      className="relative w-full shrink-0 bg-[#0F1117] text-white overflow-hidden font-sans select-none"
+      className="relative w-full shrink-0 bg-[#0E0F09] text-white overflow-hidden font-sans select-none"
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
       onTouchStart={handleTouchStart}
@@ -164,36 +164,21 @@ export function HeroSlider({ slides = DEFAULT_CAROUSEL_SLIDES }: HeroSliderProps
                 />
               </picture>
 
-              {/* Mobile background dark overlay */}
-              <div className="absolute inset-0 bg-[#0F1117]/75 sm:hidden z-0 pointer-events-none" />
+              {/* Mobile background dark overlay (only needed for the hidden text)
+              <div className="absolute inset-0 bg-[#0E0F09]/75 sm:hidden z-0 pointer-events-none" /> */}
 
-              {/* Smooth Left-Side Dark Gradient Mask for Tablet & Desktop */}
-              <div
-                className="absolute inset-0 z-0 pointer-events-none hidden sm:block"
-                style={{
-                  background:
-                    "linear-gradient(to right, #0F1117 0%, #0F1117 20%, rgba(15, 17, 23, 0.88) 34%, rgba(15, 17, 23, 0.35) 46%, rgba(15, 17, 23, 0) 56%)",
-                }}
-              />
-              {/* Subtle bottom edge gradient */}
-              <div
-                className="absolute inset-x-0 bottom-0 h-16 z-0 pointer-events-none"
-                style={{
-                  background:
-                    "linear-gradient(to top, rgba(15, 17, 23, 0.55) 0%, transparent 100%)",
-                }}
-              />
 
-              {/* Slide Content Container — Absolutely overlaid so aspect ratio is never distorted */}
+              {/* Carousel text & CTA buttons — commented out (images only). Restore by uncommenting.
+              // Slide Content Container — Absolutely overlaid so aspect ratio is never distorted
               <div className="absolute inset-0 z-10 flex items-center pb-6 sm:pb-7 lg:pb-5 xl:pb-6">
                 <div className="max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-14 w-full">
                   <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-8 items-center">
-                    {/* LEFT SIDE CONTENT */}
+                    // LEFT SIDE CONTENT
                     <div className="lg:col-span-6 max-w-xl flex flex-col items-center text-center sm:items-start sm:text-left gap-2.5 sm:gap-3 lg:gap-1.5 xl:gap-2.5 2xl:gap-4">
                       <div className="space-y-1">
                         <h1 className="text-[22px] sm:text-3xl lg:text-2xl xl:text-4xl 2xl:text-5xl font-extrabold tracking-tight leading-[1.15] sm:leading-[1.12] text-white">
                           {slide.titleWhite}{" "}
-                          <span className="text-[#ED1B23] drop-shadow-[0_2px_12px_rgba(237,27,35,0.4)] block sm:inline mt-0.5 sm:mt-0">
+                          <span className="text-[#CC0001] drop-shadow-[0_2px_12px_rgba(204,0,1,0.4)] block sm:inline mt-0.5 sm:mt-0">
                             {slide.titleRed}
                           </span>
                         </h1>
@@ -203,14 +188,14 @@ export function HeroSlider({ slides = DEFAULT_CAROUSEL_SLIDES }: HeroSliderProps
                         {slide.description}
                       </p>
 
-                      {/* Desktop/Tablet CTA Buttons */}
+                      // Desktop/Tablet CTA Buttons
                       <div className="hidden md:block">
                         <div className="flex flex-col sm:flex-row items-center gap-2.5 sm:gap-3 pt-1 w-full sm:w-auto">
                           <Button
                             variant="primary"
                             size="lg"
                             onClick={() => handleCtaNavigation(slide.primaryCtaLink)}
-                            className="bg-[#ED1B23] hover:bg-[#C51017] text-white font-bold rounded-[10px] px-4 xl:px-6 py-2 xl:py-2.5 text-xs xl:text-sm shadow-xl shadow-[#ED1B23]/30 transition-all hover:scale-105 active:scale-95 cursor-pointer flex items-center justify-center gap-2 w-full max-w-xs sm:w-auto"
+                            className="bg-[#CC0001] hover:bg-[#A80001] text-white font-bold rounded-[10px] px-4 xl:px-6 py-2 xl:py-2.5 text-xs xl:text-sm shadow-xl shadow-[#CC0001]/30 transition-all hover:scale-105 active:scale-95 cursor-pointer flex items-center justify-center gap-2 w-full max-w-xs sm:w-auto"
                           >
                             <span>{slide.primaryCta}</span>
                             <ArrowRight className="w-3.5 h-3.5 xl:w-4 xl:h-4" />
@@ -219,14 +204,14 @@ export function HeroSlider({ slides = DEFAULT_CAROUSEL_SLIDES }: HeroSliderProps
                           <button
                             type="button"
                             onClick={() => handleCtaNavigation(slide.secondaryCtaLink)}
-                            className="h-8 xl:h-10 px-4 xl:px-5 text-xs xl:text-sm font-semibold rounded-[10px] border border-white/30 bg-black/40 hover:bg-white/15 text-white backdrop-blur-md transition-all hover:border-white/60 active:scale-95 cursor-pointer flex items-center justify-center gap-2 w-full max-w-xs sm:w-auto"
+                            className="h-8 xl:h-10 px-4 xl:px-5 text-xs xl:text-sm font-semibold rounded-[10px] border border-white/30 bg-[#0E0F09]/40 hover:bg-white/15 text-white backdrop-blur-md transition-all hover:border-white/60 active:scale-95 cursor-pointer flex items-center justify-center gap-2 w-full max-w-xs sm:w-auto"
                           >
                             <span>{slide.secondaryCta}</span>
                           </button>
                         </div>
                       </div>
 
-                      {/* Trust Badges / Specifications Row (shown on tablet & wide desktop where vertical height fits cleanly) */}
+                      // Trust Badges / Specifications Row (shown on tablet & wide desktop where vertical height fits cleanly)
                       {slide.badges && slide.badges.length > 0 && (
                         <div className="hidden sm:grid lg:hidden 2xl:grid sm:grid-cols-3 gap-2.5 sm:gap-3 xl:gap-5 pt-2.5 xl:pt-3 border-t border-white/15 w-full max-w-2xl text-xs text-slate-300">
                           {slide.badges.map((badge, bIdx) => {
@@ -236,7 +221,7 @@ export function HeroSlider({ slides = DEFAULT_CAROUSEL_SLIDES }: HeroSliderProps
                                 key={bIdx}
                                 className="flex items-center justify-center sm:justify-start sm:items-start gap-2"
                               >
-                                <div className="w-7 h-7 xl:w-8 xl:h-8 rounded-lg bg-[#ED1B23]/20 border border-[#ED1B23]/40 flex items-center justify-center text-[#ED1B23] shrink-0">
+                                <div className="w-7 h-7 xl:w-8 xl:h-8 rounded-lg bg-[#CC0001]/20 border border-[#CC0001]/40 flex items-center justify-center text-[#CC0001] shrink-0">
                                   <BadgeIcon className="w-3.5 h-3.5 xl:w-4 xl:h-4" />
                                 </div>
                                 <div className="text-left min-w-0">
@@ -253,14 +238,14 @@ export function HeroSlider({ slides = DEFAULT_CAROUSEL_SLIDES }: HeroSliderProps
                         </div>
                       )}
 
-                      {/* Mobile CTA Buttons */}
+                      // Mobile CTA Buttons
                       <div className="md:hidden block w-full pt-1">
                         <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2.5 w-full">
                           <Button
                             variant="primary"
                             size="lg"
                             onClick={() => handleCtaNavigation(slide.primaryCtaLink)}
-                            className="bg-[#ED1B23] hover:bg-[#C51017] text-white font-bold rounded-[10px] px-5 py-2.5 text-xs shadow-xl shadow-[#ED1B23]/30 transition-all active:scale-95 cursor-pointer flex items-center justify-center gap-1.5"
+                            className="bg-[#CC0001] hover:bg-[#A80001] text-white font-bold rounded-[10px] px-5 py-2.5 text-xs shadow-xl shadow-[#CC0001]/30 transition-all active:scale-95 cursor-pointer flex items-center justify-center gap-1.5"
                           >
                             <span>{slide.primaryCta}</span>
                             <ArrowRight className="w-3.5 h-3.5" />
@@ -269,7 +254,7 @@ export function HeroSlider({ slides = DEFAULT_CAROUSEL_SLIDES }: HeroSliderProps
                           <button
                             type="button"
                             onClick={() => handleCtaNavigation(slide.secondaryCtaLink)}
-                            className="h-9 px-4 text-xs font-semibold rounded-[10px] border border-white/30 bg-black/40 hover:bg-white/15 text-white backdrop-blur-md transition-all active:scale-95 cursor-pointer flex items-center justify-center gap-1.5"
+                            className="h-9 px-4 text-xs font-semibold rounded-[10px] border border-white/30 bg-[#0E0F09]/40 hover:bg-white/15 text-white backdrop-blur-md transition-all active:scale-95 cursor-pointer flex items-center justify-center gap-1.5"
                           >
                             <span>{slide.secondaryCta}</span>
                           </button>
@@ -279,6 +264,7 @@ export function HeroSlider({ slides = DEFAULT_CAROUSEL_SLIDES }: HeroSliderProps
                   </div>
                 </div>
               </div>
+              */}
             </div>
           );
         })}
@@ -314,7 +300,7 @@ export function HeroSlider({ slides = DEFAULT_CAROUSEL_SLIDES }: HeroSliderProps
                 aria-label={`Go to slide ${idx + 1}`}
                 className={`h-2 rounded-full transition-all cursor-pointer ${
                   currentSlide === idx
-                    ? "w-7 bg-[#ED1B23]"
+                    ? "w-7 bg-[#CC0001]"
                     : "w-2 bg-white/40 hover:bg-white/70"
                 }`}
               />
@@ -324,17 +310,17 @@ export function HeroSlider({ slides = DEFAULT_CAROUSEL_SLIDES }: HeroSliderProps
       )}
 
       {/* Top Animated Auto-play Progress Bar */}
-      {isPlaying && !isHovered && totalSlides > 1 && (
+      {/* {isPlaying && !isHovered && totalSlides > 1 && (
         <div className="absolute top-0 left-0 right-0 h-1 bg-white/10 z-30 overflow-hidden">
           <div
             key={currentSlide}
-            className="h-full bg-[#ED1B23] transition-all duration-[6000ms] ease-linear w-full origin-left animate-[progress_6s_linear]"
+            className="h-full bg-[#CC0001] transition-all duration-[6000ms] ease-linear w-full origin-left animate-[progress_6s_linear]"
             style={{
               animation: "progress 6s linear infinite",
             }}
           />
         </div>
-      )}
+      )} */}
     </section>
   );
 }

@@ -40,11 +40,11 @@ export function QuoteModal({
   const whatsappUrl = `https://wa.me/${cleanWhatsapp}?text=${encodeURIComponent(messageText)}`;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs font-sans">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0E0F09]/60 backdrop-blur-xs font-sans">
       <div className="relative w-full max-w-md bg-white rounded-3xl shadow-2xl border border-neutral-200 overflow-hidden">
-        <div className="bg-[#0F1117] text-white p-5 flex items-center justify-between">
+        <div className="bg-[#0E0F09] text-white p-5 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-[#ED1B23] text-white flex items-center justify-center font-bold">
+            <div className="w-10 h-10 rounded-xl bg-[#CC0001] text-white flex items-center justify-center font-bold">
               <Printer className="w-5 h-5" />
             </div>
             <div>
@@ -64,9 +64,9 @@ export function QuoteModal({
 
         <div className="p-6 space-y-4">
           <div className="p-4 bg-[#F8F9FB] border border-[#E5E7EB] rounded-2xl space-y-2">
-            <div className="text-xs font-bold text-[#0F1117] uppercase tracking-wider flex items-center justify-between">
+            <div className="text-xs font-bold text-[#0E0F09] uppercase tracking-wider flex items-center justify-between">
               <span>Configuration Summary</span>
-              <span className="text-[10px] font-bold text-[#ED1B23] bg-[#FFF2F2] px-2 py-0.5 rounded border border-[#FCD6D8]">
+              <span className="text-[10px] font-bold text-[#CC0001] bg-[#FFF2F2] px-2 py-0.5 rounded border border-[#FCD6D8]">
                 {product.category}
               </span>
             </div>
@@ -78,7 +78,7 @@ export function QuoteModal({
                     key={key}
                     className="flex justify-between py-0.5 border-b border-neutral-200/50"
                   >
-                    <span className="font-semibold text-[#0F1117] capitalize">
+                    <span className="font-semibold text-[#0E0F09] capitalize">
                       {key}:
                     </span>
                     <span className="font-medium text-[#555555]">
@@ -95,9 +95,9 @@ export function QuoteModal({
             )}
 
             {calculatedPrice && (
-              <div className="pt-2 flex justify-between items-center text-sm font-extrabold text-[#0F1117]">
+              <div className="pt-2 flex justify-between items-center text-sm font-extrabold text-[#0E0F09]">
                 <span>Estimated Total:</span>
-                <span className="text-lg text-[#ED1B23]">
+                <span className="text-lg text-[#CC0001]">
                   ₹{calculatedPrice.toLocaleString("en-IN")}
                 </span>
               </div>
@@ -117,7 +117,7 @@ export function QuoteModal({
 
             <a
               href={`tel:${cleanPhone}`}
-              className="w-full py-3 px-4 bg-[#0F1117] hover:bg-[#ED1B23] text-white font-extrabold text-xs rounded-xl shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer"
+              className="w-full py-3 px-4 bg-[#0E0F09] hover:bg-[#CC0001] text-white font-extrabold text-xs rounded-xl shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer"
             >
               <PhoneCall className="w-4 h-4" />
               <span>Call Print Engineer Direct</span>

@@ -84,7 +84,7 @@ export function FloatingReviewsWidget({
         type="button"
         onClick={() => setIsOpen(true)}
         aria-label="Open Customer Reviews"
-        className="fixed left-0 top-1/2 -translate-y-1/2 z-40 flex flex-col items-center justify-center gap-2 bg-[#ED1B23] hover:bg-[#C51017] active:bg-[#A30D13] text-white py-3.5 px-2 sm:py-4 sm:px-2.5 rounded-r-xl shadow-[2px_4px_18px_rgba(237,27,35,0.35)] hover:shadow-[4px_6px_22px_rgba(237,27,35,0.45)] transition-all cursor-pointer select-none group"
+        className="fixed left-0 top-1/2 -translate-y-1/2 z-40 flex flex-col items-center justify-center gap-2 bg-[#CC0001] hover:bg-[#A80001] active:bg-[#8A0001] text-white py-3.5 px-2 sm:py-4 sm:px-2.5 rounded-r-xl shadow-[2px_4px_18px_rgba(204,0,1,0.35)] hover:shadow-[4px_6px_22px_rgba(204,0,1,0.45)] transition-all cursor-pointer select-none group"
       >
         <span className="[writing-mode:vertical-rl] rotate-180 text-[12px] sm:text-[13px] font-bold tracking-wide leading-none">
           Reviews
@@ -95,7 +95,7 @@ export function FloatingReviewsWidget({
       {/* Google Reviews Popup Modal */}
       {isOpen && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/60 backdrop-blur-xs font-sans"
+          className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-[#0E0F09]/60 backdrop-blur-xs font-sans"
           onClick={() => setIsOpen(false)}
           role="dialog"
           aria-modal="true"
@@ -110,11 +110,11 @@ export function FloatingReviewsWidget({
               <div className="flex items-center gap-3">
                 <GoogleGIcon className="w-7 h-7 sm:w-8 sm:h-8 shrink-0" />
                 <div>
-                  <div className="text-sm sm:text-base font-bold text-[#0F1117] leading-tight">
+                  <div className="text-sm sm:text-base font-bold text-[#0E0F09] leading-tight">
                     Rating
                   </div>
                   <div className="flex items-center gap-1.5 mt-0.5">
-                    <span className="text-xs sm:text-sm font-extrabold text-[#0F1117]">
+                    <span className="text-xs sm:text-sm font-extrabold text-[#0E0F09]">
                       {ratingDisplay}
                     </span>
                     <div className="flex items-center gap-0.5">
@@ -134,7 +134,7 @@ export function FloatingReviewsWidget({
                   href={mapsShopUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-3.5 sm:px-4 py-2 rounded-lg bg-[#ED1B23] hover:bg-[#C51017] active:bg-[#A30D13] text-white text-xs sm:text-sm font-semibold shadow-sm transition-colors whitespace-nowrap"
+                  className="inline-flex items-center gap-2 px-3.5 sm:px-4 py-2 rounded-full bg-[#CC0001] hover:bg-[#A80001] active:bg-[#8A0001] text-white text-xs sm:text-sm font-semibold shadow-sm transition-colors whitespace-nowrap"
                 >
                   <SquarePen className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
                   <span>Write Review</span>
@@ -144,7 +144,7 @@ export function FloatingReviewsWidget({
                   type="button"
                   onClick={() => setIsOpen(false)}
                   aria-label="Close reviews modal"
-                  className="w-8 h-8 rounded-lg text-[#64748B] hover:text-[#0F1117] hover:bg-[#F3F4F6] flex items-center justify-center transition-colors cursor-pointer"
+                  className="w-8 h-8 rounded-lg text-[#64748B] hover:text-[#0E0F09] hover:bg-[#F3F4F6] flex items-center justify-center transition-colors cursor-pointer"
                 >
                   <X className="w-5 h-5" />
                 </button>
@@ -185,7 +185,7 @@ export function FloatingReviewsWidget({
                           )}
 
                           <div className="min-w-0">
-                            <h4 className="text-sm font-bold text-[#0F1117] truncate leading-snug">
+                            <h4 className="text-sm font-bold text-[#0E0F09] truncate leading-snug">
                               {review.name}
                             </h4>
                             <p className="text-[11px] text-[#6B7280] truncate mt-0.5">

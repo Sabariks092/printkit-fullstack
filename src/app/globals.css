@@ -5,14 +5,14 @@
   --font-sans: var(--font-poppins), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 
   /* PrintOnGo Brand Red Palette */
-  --color-brand-red: #ED1B23;
-  --color-brand-red-hover: #C51017;
-  --color-brand-red-active: #A30D13;
+  --color-brand-red: #CC0001;
+  --color-brand-red-hover: #A80001;
+  --color-brand-red-active: #8A0001;
   --color-brand-red-light: #FCD6D8;
   --color-brand-red-very-light: #FFF2F2;
 
   /* PrintOnGo Primary Dark Palette */
-  --color-brand-dark: #0F1117;
+  --color-brand-dark: #0E0F09;
 
   /* PrintOnGo Neutral Surface System */
   --color-brand-bg: #FFFFFF;
@@ -24,7 +24,7 @@
   --color-brand-border-strong: #D1D5DB;
 
   /* PrintOnGo Typography Hierarchy */
-  --color-brand-text: #0F1117;
+  --color-brand-text: #0E0F09;
   --color-brand-body: #333333;
   --color-brand-secondary: #555555;
   --color-brand-muted: #6B7280;
@@ -33,7 +33,7 @@
   /* Semantic Feedback */
   --color-brand-success: #247A45;
   --color-brand-warning: #B77900;
-  --color-brand-error: #ED1B23;
+  --color-brand-error: #CC0001;
   --color-brand-info: #315E8C;
 
   /* Restrained Radius System */
@@ -47,7 +47,7 @@
 :root {
   --font-poppins: 'Poppins', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --background: #FFFFFF;
-  --foreground: #0F1117;
+  --foreground: #0E0F09;
 }
 
 html.lenis, html.lenis body {
@@ -83,9 +83,9 @@ section[id], div[id] {
 
 /* Custom Red Focus Ring Utility */
 .focus-ring-red:focus-visible {
-  outline: 2px solid #ED1B23;
+  outline: 2px solid #CC0001;
   outline-offset: 2px;
-  box-shadow: 0 0 0 4px rgba(237, 27, 35, 0.12);
+  box-shadow: 0 0 0 4px rgba(204, 0, 1, 0.12);
 }
 
 /* Subtle elevation shadow */
@@ -165,20 +165,20 @@ section[id], div[id] {
 @keyframes cardZoomGlow {
   0% {
     transform: scale(1);
-    box-shadow: 0 0 0 0 rgba(237, 27, 35, 0);
+    box-shadow: 0 0 0 0 rgba(204, 0, 1, 0);
   }
   35% {
     transform: scale(1.07);
-    box-shadow: 0 0 40px rgba(237, 27, 35, 0.55), 0 0 80px rgba(255, 230, 0, 0.45);
-    border-color: #ED1B23;
+    box-shadow: 0 0 40px rgba(204, 0, 1, 0.55), 0 0 80px rgba(255, 230, 0, 0.45);
+    border-color: #CC0001;
   }
   70% {
     transform: scale(1.03);
-    box-shadow: 0 0 25px rgba(237, 27, 35, 0.35);
+    box-shadow: 0 0 25px rgba(204, 0, 1, 0.35);
   }
   100% {
     transform: scale(1);
-    box-shadow: 0 0 0 0 rgba(237, 27, 35, 0);
+    box-shadow: 0 0 0 0 rgba(204, 0, 1, 0);
   }
 }
 

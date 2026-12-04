@@ -133,7 +133,7 @@ export function ContactLocationManager() {
             onClick={() => setActiveTab("settings")}
             className={`px-4 py-2 rounded-lg text-xs font-bold flex items-center gap-1.5 cursor-pointer ${
               activeTab === "settings"
-                ? "bg-[#ED1B23] text-white shadow-2xs"
+                ? "bg-[#CC0001] text-white shadow-2xs"
                 : "text-[#475569] hover:bg-[#F7F8FC]"
             }`}
           >
@@ -145,7 +145,7 @@ export function ContactLocationManager() {
             onClick={() => setActiveTab("inquiries")}
             className={`px-4 py-2 rounded-lg text-xs font-bold flex items-center gap-1.5 cursor-pointer ${
               activeTab === "inquiries"
-                ? "bg-[#ED1B23] text-white"
+                ? "bg-[#CC0001] text-white"
                 : "text-[#475569] hover:bg-[#F7F8FC]"
             }`}
           >
@@ -160,7 +160,7 @@ export function ContactLocationManager() {
           className={`p-3.5 rounded-xl border text-xs font-semibold flex items-center gap-2 ${
             feedback.type === "success"
               ? "bg-emerald-50 border-emerald-200 text-[#247A45]"
-              : "bg-[#FFF2F2] border-[#FCD6D8] text-[#ED1B23]"
+              : "bg-[#FFF2F2] border-[#FCD6D8] text-[#CC0001]"
           }`}
         >
           {feedback.type === "success" ? (
@@ -181,7 +181,7 @@ export function ContactLocationManager() {
           {/* Business & Direct Contact */}
           <div className="bg-white rounded-2xl border border-[#E2E8F0] p-6 space-y-4">
             <h3 className="text-sm font-extrabold text-[#1E293B] flex items-center gap-2">
-              <Phone className="w-4 h-4 text-[#ED1B23]" />
+              <Phone className="w-4 h-4 text-[#CC0001]" />
               Business &amp; Direct Contact Details
             </h3>
 
@@ -286,7 +286,7 @@ export function ContactLocationManager() {
           {/* Location & Google Maps */}
           <div className="bg-white rounded-2xl border border-[#E2E8F0] p-6 space-y-4">
             <h3 className="text-sm font-extrabold text-[#1E293B] flex items-center gap-2">
-              <MapPin className="w-4 h-4 text-[#ED1B23]" />
+              <MapPin className="w-4 h-4 text-[#CC0001]" />
               Studio Location &amp; Google Maps
             </h3>
 
@@ -390,7 +390,7 @@ export function ContactLocationManager() {
           {/* Social Links */}
           <div className="bg-white rounded-2xl border border-[#E2E8F0] p-6 space-y-4">
             <h3 className="text-sm font-extrabold text-[#1E293B] flex items-center gap-2">
-              <Share2 className="w-4 h-4 text-[#ED1B23]" />
+              <Share2 className="w-4 h-4 text-[#CC0001]" />
               Social Media Profiles
             </h3>
 
@@ -499,7 +499,7 @@ export function ContactLocationManager() {
             <button
               type="submit"
               disabled={saving}
-              className="px-7 py-3 rounded-xl bg-[#ED1B23] hover:bg-[#C51017] text-white text-xs font-extrabold flex items-center gap-2 shadow-md cursor-pointer disabled:opacity-60"
+              className="px-7 py-3 rounded-xl bg-[#CC0001] hover:bg-[#A80001] text-white text-xs font-extrabold flex items-center gap-2 shadow-md cursor-pointer disabled:opacity-60"
             >
               <Save className="w-4 h-4" />
               <span>{saving ? "Saving Settings..." : "Save All Contact & Location Details"}</span>
@@ -525,7 +525,7 @@ export function ContactLocationManager() {
                       <span className="text-sm font-extrabold text-[#1E293B]">
                         {inq.name}
                       </span>
-                      <span className="text-xs font-semibold text-[#ED1B23]">
+                      <span className="text-xs font-semibold text-[#CC0001]">
                         {inq.product} {inq.quantity ? `(${inq.quantity})` : ""}
                       </span>
                       <span className="text-[11px] text-[#64748B]">
@@ -571,7 +571,7 @@ export function ContactLocationManager() {
                     <button
                       type="button"
                       onClick={() => handleDeleteInquiry(inq.id)}
-                      className="p-2 rounded-lg border border-[#E2E8F0] hover:border-[#ED1B23] text-[#ED1B23] cursor-pointer"
+                      className="p-2 rounded-lg border border-[#E2E8F0] hover:border-[#CC0001] text-[#CC0001] cursor-pointer"
                       title="Delete inquiry"
                     >
                       <Trash2 className="w-3.5 h-3.5" />

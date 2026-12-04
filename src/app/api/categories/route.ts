@@ -122,11 +122,71 @@ export async function DELETE(request: NextRequest) {
     );
   }
 
+  // Products store their category by name. If any still use this category the
+  // caller must say what happens to them: ?moveTo=<category id> or ?deleteProducts=true.
+  const moveToId = request.nextUrl.searchParams.get("moveTo")?.trim() || "";
+  const deleteProducts =
+    request.nextUrl.searchParams.get("deleteProducts") === "true";
+
   try {
     const sql = getSql();
-    await sql`DELETE FROM categories WHERE id = ${id}`;
+
+    const catRows = await sql`SELECT id, name FROM categories WHERE id = ${id}`;
+    if (catRows.length === 0) {
+      return NextResponse.json({ error: "Category not found." }, { status: 404 });
+    }
+    const categoryName = String(catRows[0].name);
+
+    const productRows = await sql`
+      SELECT id, name FROM products WHERE category = ${categoryName} ORDER BY name
+    `;
+
+    if (productRows.length > 0 && !moveToId && !deleteProducts) {
+      return NextResponse.json(
+        {
+          error: `"${categoryName}" still has ${productRows.length} product(s). Choose to move or delete them.`,
+          productCount: productRows.length,
+          products: productRows.map((p) => ({ id: String(p.id), name: String(p.name) })),
+        },
+        { status: 409 }
+      );
+    }
+
+    let moved = 0;
+    let removed = 0;
+
+    if (productRows.length > 0 && moveToId) {
+      if (moveToId === id) {
+        return NextResponse.json(
+          { error: "Pick a different category to move the products into." },
+          { status: 400 }
+        );
+      }
+      const target = await sql`SELECT name FROM categories WHERE id = ${moveToId}`;
+      if (target.length === 0) {
+        return NextResponse.json(
+          { error: "The category to move products into was not found." },
+          { status: 400 }
+        );
+      }
+      const targetName = String(target[0].name);
+      await sql.transaction([
+        sql`UPDATE products SET category = ${targetName}, updated_at = NOW() WHERE category = ${categoryName}`,
+        sql`DELETE FROM categories WHERE id = ${id}`,
+      ]);
+      moved = productRows.length;
+    } else if (productRows.length > 0 && deleteProducts) {
+      await sql.transaction([
+        sql`DELETE FROM products WHERE category = ${categoryName}`,
+        sql`DELETE FROM categories WHERE id = ${id}`,
+      ]);
+      removed = productRows.length;
+    } else {
+      await sql`DELETE FROM categories WHERE id = ${id}`;
+    }
+
     revalidatePath("/");
-    return NextResponse.json({ deleted: true, id });
+    return NextResponse.json({ deleted: true, id, moved, removedProducts: removed });
   } catch (err) {
     return NextResponse.json(
       {

@@ -2,7 +2,7 @@
 
 import React, { useState, useRef, useEffect } from "react";
 import Link from "next/link";
-import { Search, X, ArrowRight, Package } from "lucide-react";
+import { Search, X, ArrowRight } from "lucide-react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faWhatsapp } from "@fortawesome/free-brands-svg-icons";
 import { getProductImage } from "@/utils/productImages";
@@ -93,20 +93,19 @@ export function Header({
     window.open(url, "_blank", "noopener,noreferrer");
   };
 
-  const handleBulkOrderEnquiry = () => {
+  const bulkOrderUrl = (() => {
     const phoneNumber =
       settings.whatsappNumber.replace(/[^0-9]/g, "") || "919361915818";
     const message = `Hello ${settings.businessName || "PrintKit"}! 👋\n\nI would like to enquire about a *Bulk Order*.\n\n• *Product(s):* \n• *Estimated Quantity:* \n• *Size / Print Specifications:* \n• *Delivery Location:* \n\nPlease share your best bulk pricing and delivery timeline. Thank you!`;
-    const url = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
-    window.open(url, "_blank", "noopener,noreferrer");
-  };
+    return `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
+  })();
 
   return (
-    <header className="sticky top-0 z-50 w-full bg-[#FFFFFF] border-b border-[#E5E7EB] shadow-[0_1px_4px_rgba(15,17,23,0.06)] font-sans">
-      {/* DESKTOP NAVBAR — Symmetric 3-column layout with dead-center search */}
-      <div className="hidden lg:grid lg:grid-cols-[auto_minmax(260px,1fr)_auto] xl:grid-cols-[1fr_minmax(340px,480px)_1fr] items-center gap-4 xl:gap-6 max-w-7xl mx-auto px-6 lg:px-8 h-23">
+    <header className="sticky top-0 z-50 w-full bg-[#FFFFFF] border-b border-[#E5E7EB] shadow-[0_1px_4px_rgba(14,15,9,0.06)] font-sans">
+      {/* DESKTOP NAVBAR — 3 columns; justify-between keeps both gaps identical */}
+      <div className="hidden lg:flex items-center justify-between gap-8 max-w-7xl mx-auto px-6 lg:px-8 h-23">
         {/* Left: Brand Logo */}
-        <div className="justify-self-start flex items-center">
+        <div className="flex items-center shrink-0">
           <Link href="/" className="flex items-center shrink-0">
             <img
               src="/logo/Printkit%20Final%20Logo_page-0001.jpg"
@@ -119,7 +118,7 @@ export function Header({
         </div>
 
         {/* Center: Search Bar */}
-        <div className="w-full justify-self-center relative" ref={desktopSearchRef}>
+        <div className="flex-1 max-w-[520px] relative" ref={desktopSearchRef}>
           <form onSubmit={handleSearchSubmit} className="relative w-full">
             <input
               type="text"
@@ -130,10 +129,10 @@ export function Header({
                 setIsSearchOpen(true);
               }}
               placeholder="Search products, visiting cards, banners..."
-              className="w-full pl-10 pr-10 py-2.5 text-xs font-medium bg-[#F8F9FB] border border-[#E5E7EB] hover:border-[#D1D5DB] focus:bg-[#FFFFFF] focus:border-[#ED1B23] focus:ring-2 focus:ring-[#ED1B23]/15 rounded-full outline-none text-[#0F1117] transition-all placeholder-[#6B7280]"
+              className="w-full pl-10 pr-10 py-2.5 text-xs font-medium bg-[#F8F9FB] border border-[#E5E7EB] hover:border-[#D1D5DB] focus:bg-[#FFFFFF] focus:border-[#CC0001] focus:ring-2 focus:ring-[#CC0001]/15 rounded-full outline-none text-[#0E0F09] transition-all placeholder-[#6B7280]"
             />
 
-            <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-[#ED1B23]" />
+            <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-[#CC0001]" />
 
             {searchQuery && (
               <button
@@ -142,7 +141,7 @@ export function Header({
                   setSearchQuery("");
                   setIsSearchOpen(false);
                 }}
-                className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[#6B7280] hover:text-[#0F1117] cursor-pointer"
+                className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[#6B7280] hover:text-[#0E0F09] cursor-pointer"
                 aria-label="Clear search"
               >
                 <X className="w-3.5 h-3.5" />
@@ -172,7 +171,7 @@ export function Header({
                       />
 
                       <div className="flex-1 min-w-0">
-                        <h4 className="text-xs font-bold text-[#0F1117] group-hover:text-[#ED1B23] transition-colors truncate">
+                        <h4 className="text-xs font-bold text-[#0E0F09] group-hover:text-[#CC0001] transition-colors truncate">
                           {item.name}
                         </h4>
                         <p className="text-[11px] text-[#6B7280] truncate mt-0.5 font-medium">
@@ -180,14 +179,14 @@ export function Header({
                         </p>
                       </div>
 
-                      <ArrowRight className="w-4 h-4 text-[#9CA3AF] group-hover:text-[#ED1B23] group-hover:translate-x-0.5 transition-all shrink-0" />
+                      <ArrowRight className="w-4 h-4 text-[#9CA3AF] group-hover:text-[#CC0001] group-hover:translate-x-0.5 transition-all shrink-0" />
                     </button>
                   ))}
                 </div>
               ) : (
                 <div className="p-6 text-center text-xs text-[#6B7280]">
                   No products matching{" "}
-                  <span className="font-bold text-[#0F1117]">
+                  <span className="font-bold text-[#0E0F09]">
                     &ldquo;{searchQuery}&rdquo;
                   </span>
                 </div>
@@ -197,20 +196,20 @@ export function Header({
         </div>
 
         {/* Right: Bulk Order & WhatsApp CTAs */}
-        <div className="justify-self-end flex items-center justify-end gap-2.5 shrink-0">
-          <button
-            type="button"
-            onClick={handleBulkOrderEnquiry}
-            className="px-4 py-2.5 rounded-full bg-[#FFF2F2] hover:bg-[#ED1B23] text-[#ED1B23] hover:text-white border border-[#ED1B23]/30 hover:border-[#ED1B23] font-semibold text-[13px] shadow-xs hover:shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer shrink-0 whitespace-nowrap"
+        <div className="flex items-center justify-end gap-6 shrink-0">
+          <a
+            href={bulkOrderUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-[13px] font-semibold text-[#CC0001] hover:text-[#A80001] underline underline-offset-4 decoration-[1.5px] hover:decoration-2 transition-colors whitespace-nowrap"
           >
-            <Package className="w-4 h-4 shrink-0" />
-            <span>Bulk Order</span>
-          </button>
+            Bulk Order
+          </a>
 
           <button
             type="button"
             onClick={handleWhatsAppContact}
-            className="relative overflow-hidden group px-4 xl:px-5 py-2.5 rounded-full bg-[#ED1B23] hover:bg-[#C51017] active:bg-[#A30D13] text-white font-semibold text-[13px] xl:text-[14px] shadow-sm hover:shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer shrink-0 whitespace-nowrap"
+            className="relative overflow-hidden group px-4 xl:px-5 py-2.5 rounded-full bg-[#CC0001] hover:bg-[#A80001] active:bg-[#8A0001] text-white font-semibold text-[13px] xl:text-[14px] shadow-sm hover:shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer shrink-0 whitespace-nowrap"
           >
             <div className="absolute inset-0 -translate-x-full group-hover:animate-[shimmer_1.5s_infinite] bg-gradient-to-r from-transparent via-white/30 to-transparent pointer-events-none" />
             <FontAwesomeIcon
@@ -235,20 +234,20 @@ export function Header({
             />
           </Link>
 
-          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
-            <button
-              type="button"
-              onClick={handleBulkOrderEnquiry}
-              className="px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-full bg-[#FFF2F2] hover:bg-[#ED1B23] text-[#ED1B23] hover:text-white border border-[#ED1B23]/30 font-semibold text-[11px] sm:text-xs shadow-xs flex items-center justify-center gap-1 sm:gap-1.5 cursor-pointer shrink-0 whitespace-nowrap transition-colors"
+          <div className="flex items-center gap-3 shrink-0">
+            <a
+              href={bulkOrderUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[11px] sm:text-xs font-semibold text-[#CC0001] hover:text-[#A80001] underline underline-offset-4 decoration-[1.5px] whitespace-nowrap shrink-0"
             >
-              <Package className="w-3.5 h-3.5 shrink-0" />
-              <span>Bulk</span>
-            </button>
+              Bulk Order
+            </a>
 
             <button
               type="button"
               onClick={handleWhatsAppContact}
-              className="relative overflow-hidden group px-2.5 sm:px-4 py-1.5 sm:py-2 rounded-full bg-[#ED1B23] hover:bg-[#C51017] text-white font-semibold text-[11px] sm:text-xs shadow-xs flex items-center justify-center gap-1 sm:gap-1.5 cursor-pointer shrink-0 whitespace-nowrap"
+              className="relative overflow-hidden group px-2.5 sm:px-4 py-1.5 sm:py-2 rounded-full bg-[#CC0001] hover:bg-[#A80001] text-white font-semibold text-[11px] sm:text-xs shadow-xs flex items-center justify-center gap-1 sm:gap-1.5 cursor-pointer shrink-0 whitespace-nowrap"
             >
               <FontAwesomeIcon
                 icon={faWhatsapp}
@@ -273,10 +272,10 @@ export function Header({
                 setIsSearchOpen(true);
               }}
               placeholder="Search products..."
-              className="w-full pl-9 pr-9 py-2 text-xs font-medium bg-[#F8F9FB] border border-[#E5E7EB] focus:bg-[#FFFFFF] focus:border-[#ED1B23] rounded-full focus:outline-none focus:ring-2 focus:ring-[#ED1B23]/15 text-[#0F1117] placeholder-[#6B7280]"
+              className="w-full pl-9 pr-9 py-2 text-xs font-medium bg-[#F8F9FB] border border-[#E5E7EB] focus:bg-[#FFFFFF] focus:border-[#CC0001] rounded-full focus:outline-none focus:ring-2 focus:ring-[#CC0001]/15 text-[#0E0F09] placeholder-[#6B7280]"
             />
 
-            <Search className="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-[#ED1B23]" />
+            <Search className="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-[#CC0001]" />
 
             {searchQuery && (
               <button
@@ -285,7 +284,7 @@ export function Header({
                   setSearchQuery("");
                   setIsSearchOpen(false);
                 }}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-[#6B7280] hover:text-[#0F1117] cursor-pointer"
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-[#6B7280] hover:text-[#0E0F09] cursor-pointer"
                 aria-label="Clear search"
               >
                 <X className="w-3.5 h-3.5" />
@@ -309,7 +308,7 @@ export function Header({
                       className="w-8 h-8 object-contain shrink-0"
                     />
                     <div className="min-w-0 flex-1">
-                      <div className="text-xs font-bold text-[#0F1117] truncate">
+                      <div className="text-xs font-bold text-[#0E0F09] truncate">
                         {item.name}
                       </div>
                       <div className="text-[10px] text-[#6B7280] font-medium truncate">
@@ -322,7 +321,7 @@ export function Header({
               ) : (
                 <div className="p-5 text-center text-xs text-[#6B7280]">
                   No products matching{" "}
-                  <span className="font-bold text-[#0F1117]">
+                  <span className="font-bold text-[#0E0F09]">
                     &ldquo;{searchQuery}&rdquo;
                   </span>
                 </div>

@@ -22,49 +22,49 @@ const categories: CategoryItem[] = [
     id: "visiting-card",
     name: "Visiting Card",
     price: "Starting ₹40",
-    icon: <CreditCard className="w-5 h-5 text-[#ED1B23]" />,
+    icon: <CreditCard className="w-5 h-5 text-[#CC0001]" />,
   },
   {
     id: "brochure",
     name: "Brochure",
     price: "Starting ₹100",
-    icon: <FileText className="w-5 h-5 text-[#ED1B23]" />,
+    icon: <FileText className="w-5 h-5 text-[#CC0001]" />,
   },
   {
     id: "flyer-pamphlet",
     name: "Flyer / Pamphlet",
     price: "Starting ₹100",
-    icon: <Files className="w-5 h-5 text-[#ED1B23]" />,
+    icon: <Files className="w-5 h-5 text-[#CC0001]" />,
   },
   {
     id: "photo-frames",
     name: "Photo Frames",
     price: "Starting ₹150",
-    icon: <ImageIcon className="w-5 h-5 text-[#ED1B23]" />,
+    icon: <ImageIcon className="w-5 h-5 text-[#CC0001]" />,
   },
   {
     id: "sticker-label",
     name: "Sticker / Label",
     price: "Starting ₹40",
-    icon: <Tag className="w-5 h-5 text-[#ED1B23]" />,
+    icon: <Tag className="w-5 h-5 text-[#CC0001]" />,
   },
   {
     id: "rollup-standee",
     name: "Roll-up Standee",
     price: "Starting ₹400",
-    icon: <Presentation className="w-5 h-5 text-[#ED1B23]" />,
+    icon: <Presentation className="w-5 h-5 text-[#CC0001]" />,
   },
   {
     id: "flex-banner",
     name: "Flex Banner",
     price: "Starting ₹100",
-    icon: <RectangleHorizontal className="w-5 h-5 text-[#ED1B23]" />,
+    icon: <RectangleHorizontal className="w-5 h-5 text-[#CC0001]" />,
   },
   {
     id: "business-cards",
     name: "Business Cards",
     price: "Starting ₹100",
-    icon: <Contact className="w-5 h-5 text-[#ED1B23]" />,
+    icon: <Contact className="w-5 h-5 text-[#CC0001]" />,
   },
 ];
 
@@ -84,14 +84,14 @@ export function ProductCategoryRow() {
                 onClick={() => setActiveCategory(cat.id)}
                 className={`flex items-center gap-3 px-4 py-2.5 rounded-full border transition-all cursor-pointer shrink-0 ${
                   isActive
-                    ? "bg-[#FFF2F2] border-[#ED1B23] shadow-sm text-[#0F1117]"
-                    : "bg-white border-[#E5E7EB] hover:border-[#ED1B23]/60 hover:bg-[#F8F9FB] text-[#0F1117]"
+                    ? "bg-[#FFF2F2] border-[#CC0001] shadow-sm text-[#0E0F09]"
+                    : "bg-white border-[#E5E7EB] hover:border-[#CC0001]/60 hover:bg-[#F8F9FB] text-[#0E0F09]"
                 }`}
               >
                 {/* Mini Icon / Graphic Box */}
                 <div
                   className={`w-9 h-9 rounded-full flex items-center justify-center shrink-0 ${
-                    isActive ? "bg-[#ED1B23] text-white" : "bg-[#F8F9FB] border border-[#E5E7EB]"
+                    isActive ? "bg-[#CC0001] text-white" : "bg-[#F8F9FB] border border-[#E5E7EB]"
                   }`}
                 >
                   {isActive ? (
@@ -103,7 +103,7 @@ export function ProductCategoryRow() {
 
                 {/* Text Content */}
                 <div className="text-left">
-                  <div className="text-xs sm:text-sm font-bold text-[#0F1117] whitespace-nowrap">
+                  <div className="text-xs sm:text-sm font-bold text-[#0E0F09] whitespace-nowrap">
                     {cat.name}
                   </div>
                   <div className="text-[11px] font-medium text-[#6B7280] whitespace-nowrap">

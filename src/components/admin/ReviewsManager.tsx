@@ -25,8 +25,8 @@ const AVATAR_COLORS = [
   "#0F9D58",
   "#8E24AA",
   "#E91E63",
-  "#ED1B23",
-  "#0F1117",
+  "#CC0001",
+  "#0E0F09",
 ];
 
 function createEmptyReview(nextOrder: number): GoogleReviewItem {
@@ -225,7 +225,7 @@ export function ReviewsManager() {
         <button
           type="button"
           onClick={openNew}
-          className="px-4 py-2.5 rounded-xl bg-[#ED1B23] hover:bg-[#C51017] text-white text-xs font-bold flex items-center gap-2 shadow-sm cursor-pointer self-start sm:self-auto"
+          className="px-4 py-2.5 rounded-xl bg-[#CC0001] hover:bg-[#A80001] text-white text-xs font-bold flex items-center gap-2 shadow-sm cursor-pointer self-start sm:self-auto"
         >
           <Plus className="w-4 h-4" />
           <span>Add Review</span>
@@ -237,7 +237,7 @@ export function ReviewsManager() {
           className={`p-3.5 rounded-xl border text-xs font-semibold flex items-center gap-2 ${
             feedback.type === "success"
               ? "bg-emerald-50 border-emerald-200 text-[#247A45]"
-              : "bg-[#FFF2F2] border-[#FCD6D8] text-[#ED1B23]"
+              : "bg-[#FFF2F2] border-[#FCD6D8] text-[#CC0001]"
           }`}
         >
           {feedback.type === "success" ? (
@@ -266,7 +266,7 @@ export function ReviewsManager() {
           <button
             type="submit"
             disabled={savingSummary}
-            className="px-4 py-2 rounded-xl bg-[#ED1B23] hover:bg-[#C51017] text-white text-xs font-bold flex items-center gap-1.5 cursor-pointer disabled:opacity-60 shadow-2xs"
+            className="px-4 py-2 rounded-xl bg-[#CC0001] hover:bg-[#A80001] text-white text-xs font-bold flex items-center gap-1.5 cursor-pointer disabled:opacity-60 shadow-2xs"
           >
             <Save className="w-3.5 h-3.5" />
             <span>{savingSummary ? "Saving..." : "Save Summary"}</span>
@@ -326,7 +326,7 @@ export function ReviewsManager() {
                   href={settings.googleReviewUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="px-3 py-2 rounded-xl border border-[#E2E8F0] hover:border-[#ED1B23] text-[#1E293B] flex items-center"
+                  className="px-3 py-2 rounded-xl border border-[#E2E8F0] hover:border-[#CC0001] text-[#1E293B] flex items-center"
                 >
                   <ExternalLink className="w-3.5 h-3.5" />
                 </a>
@@ -403,14 +403,14 @@ export function ReviewsManager() {
                 <button
                   type="button"
                   onClick={() => openEdit(rev)}
-                  className="px-3 py-1.5 rounded-lg border border-[#E2E8F0] hover:border-[#ED1B23] text-xs font-bold flex items-center gap-1 cursor-pointer"
+                  className="px-3 py-1.5 rounded-lg border border-[#E2E8F0] hover:border-[#CC0001] text-xs font-bold flex items-center gap-1 cursor-pointer"
                 >
                   <Pencil className="w-3 h-3" /> Edit
                 </button>
                 <button
                   type="button"
                   onClick={() => handleDelete(rev)}
-                  className="p-1.5 rounded-lg border border-[#E2E8F0] hover:border-[#ED1B23] hover:bg-[#FFF2F2] text-[#ED1B23] cursor-pointer"
+                  className="p-1.5 rounded-lg border border-[#E2E8F0] hover:border-[#CC0001] hover:bg-[#FFF2F2] text-[#CC0001] cursor-pointer"
                 >
                   <Trash2 className="w-3.5 h-3.5" />
                 </button>
@@ -431,7 +431,7 @@ export function ReviewsManager() {
               <button
                 type="button"
                 onClick={() => setIsEditing(false)}
-                className="w-8 h-8 rounded-full bg-white border border-[#E2E8F0] hover:border-[#ED1B23] text-[#475569] hover:text-[#ED1B23] flex items-center justify-center cursor-pointer transition-colors"
+                className="w-8 h-8 rounded-full bg-white border border-[#E2E8F0] hover:border-[#CC0001] text-[#475569] hover:text-[#CC0001] flex items-center justify-center cursor-pointer transition-colors"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -454,7 +454,7 @@ export function ReviewsManager() {
                       setForm((prev) => ({ ...prev, name: e.target.value }))
                     }
                     placeholder="e.g. Rajesh Kumar"
-                    className="w-full px-3.5 py-2 rounded-xl bg-[#F7F8FC] border border-[#E2E8F0] text-xs outline-none focus:border-[#ED1B23]"
+                    className="w-full px-3.5 py-2 rounded-xl bg-[#F7F8FC] border border-[#E2E8F0] text-xs outline-none focus:border-[#CC0001]"
                   />
                 </div>
                 <div>
@@ -472,7 +472,7 @@ export function ReviewsManager() {
                       }))
                     }
                     placeholder="Auto"
-                    className="w-full px-3.5 py-2 rounded-xl bg-[#F7F8FC] border border-[#E2E8F0] text-xs font-bold outline-none focus:border-[#ED1B23]"
+                    className="w-full px-3.5 py-2 rounded-xl bg-[#F7F8FC] border border-[#E2E8F0] text-xs font-bold outline-none focus:border-[#CC0001]"
                   />
                 </div>
               </div>
@@ -513,7 +513,7 @@ export function ReviewsManager() {
                       setForm((prev) => ({ ...prev, reviewDate: e.target.value }))
                     }
                     placeholder="e.g. 2 weeks ago"
-                    className="w-full px-3.5 py-2 rounded-xl bg-[#F7F8FC] border border-[#E2E8F0] text-xs outline-none focus:border-[#ED1B23]"
+                    className="w-full px-3.5 py-2 rounded-xl bg-[#F7F8FC] border border-[#E2E8F0] text-xs outline-none focus:border-[#CC0001]"
                   />
                 </div>
               </div>
@@ -530,7 +530,7 @@ export function ReviewsManager() {
                       onClick={() => setForm((prev) => ({ ...prev, bgColor: color }))}
                       className={`w-7 h-7 rounded-full cursor-pointer transition-transform ${
                         form.bgColor === color
-                          ? "ring-2 ring-offset-2 ring-[#0F1117] scale-110"
+                          ? "ring-2 ring-offset-2 ring-[#0E0F09] scale-110"
                           : ""
                       }`}
                       style={{ backgroundColor: color }}
@@ -567,7 +567,7 @@ export function ReviewsManager() {
                     setForm((prev) => ({ ...prev, comment: e.target.value }))
                   }
                   placeholder="Write or paste the customer's Google review..."
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#F7F8FC] border border-[#E2E8F0] text-xs outline-none focus:border-[#ED1B23]"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#F7F8FC] border border-[#E2E8F0] text-xs outline-none focus:border-[#CC0001]"
                 />
               </div>
 
@@ -594,7 +594,7 @@ export function ReviewsManager() {
                       onChange={(e) =>
                         setForm((prev) => ({ ...prev, isActive: e.target.checked }))
                       }
-                      className="w-4 h-4 accent-[#ED1B23]"
+                      className="w-4 h-4 accent-[#CC0001]"
                     />
                     <span>Active</span>
                   </label>
@@ -611,7 +611,7 @@ export function ReviewsManager() {
                   <button
                     type="submit"
                     disabled={saving}
-                    className="px-5 py-2 rounded-xl bg-[#ED1B23] hover:bg-[#C51017] text-white text-xs font-extrabold flex items-center gap-1.5 cursor-pointer disabled:opacity-60"
+                    className="px-5 py-2 rounded-xl bg-[#CC0001] hover:bg-[#A80001] text-white text-xs font-extrabold flex items-center gap-1.5 cursor-pointer disabled:opacity-60"
                   >
                     <Save className="w-3.5 h-3.5" />
                     <span>{saving ? "Saving..." : "Save Review"}</span>

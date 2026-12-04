@@ -51,7 +51,7 @@ export function StorefrontClient({ data }: StorefrontClientProps) {
   }));
 
   return (
-    <div className="min-h-screen bg-[#FFFFFF] text-[#333333] flex flex-col font-sans selection:bg-[#ED1B23] selection:text-white">
+    <div className="min-h-screen bg-[#FFFFFF] text-[#333333] flex flex-col font-sans selection:bg-[#CC0001] selection:text-white">
       {/* 1. Navigation Header */}
       <Header products={data.products} settings={data.settings} />
 
@@ -71,7 +71,7 @@ export function StorefrontClient({ data }: StorefrontClientProps) {
       <ProductTitleRow
         items={marqueeItems.length > 0 ? marqueeItems : undefined}
         variant="light"
-        speedDuration={40}
+        speedDuration={30}
       />
 
       {/* 5. Google Reviews Marquee Section */}

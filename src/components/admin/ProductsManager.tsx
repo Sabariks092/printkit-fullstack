@@ -194,6 +194,74 @@ export function ProductsManager() {
     }
   };
 
+  // ---- Category delete ----
+  // Popup shown only when the category still has products.
+  const [categoryToDelete, setCategoryToDelete] = useState<CategoryItem | null>(null);
+  const [deleteMode, setDeleteMode] = useState<"move" | "delete">("move");
+  const [moveToId, setMoveToId] = useState("");
+  const [deletingCategory, setDeletingCategory] = useState(false);
+
+  const productsInCategory = (cat: CategoryItem) =>
+    products.filter((p) => p.category === cat.name);
+
+  const deleteCategory = async (
+    cat: CategoryItem,
+    options: { moveTo?: string; deleteProducts?: boolean } = {}
+  ) => {
+    setFeedback(null);
+    setDeletingCategory(true);
+    try {
+      const params = new URLSearchParams({ id: cat.id });
+      if (options.moveTo) params.set("moveTo", options.moveTo);
+      if (options.deleteProducts) params.set("deleteProducts", "true");
+      const res = await fetch(`/api/categories?${params.toString()}`, { method: "DELETE" });
+      const data = (await res.json()) as {
+        error?: string;
+        moved?: number;
+        removedProducts?: number;
+      };
+
+      // Products were added since the list loaded — reload and ask the admin.
+      if (res.status === 409) {
+        await loadData();
+        openCategoryDeletePopup(cat);
+        return;
+      }
+      if (!res.ok) throw new Error(data.error || "Could not delete category");
+
+      const extra = data.moved
+        ? ` ${data.moved} product(s) moved.`
+        : data.removedProducts
+          ? ` ${data.removedProducts} product(s) deleted.`
+          : "";
+      setFeedback({ type: "success", text: `Deleted category "${cat.name}".${extra}` });
+      setCategoryToDelete(null);
+      if (categoryFilter === cat.name) setCategoryFilter("all");
+      await loadData();
+    } catch (err) {
+      setFeedback({
+        type: "error",
+        text: err instanceof Error ? err.message : "Could not delete category",
+      });
+    } finally {
+      setDeletingCategory(false);
+    }
+  };
+
+  const openCategoryDeletePopup = (cat: CategoryItem) => {
+    setDeleteMode("move");
+    setMoveToId(categories.find((c) => c.id !== cat.id)?.id ?? "");
+    setCategoryToDelete(cat);
+  };
+
+  const handleCategoryDeleteClick = (cat: CategoryItem) => {
+    if (productsInCategory(cat).length > 0) {
+      openCategoryDeletePopup(cat);
+    } else {
+      void deleteCategory(cat);
+    }
+  };
+
   const handleAddCategory = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!newCategoryName.trim()) return;
@@ -340,7 +408,7 @@ export function ProductsManager() {
         <button
           type="button"
           onClick={openNewModal}
-          className="px-4 py-2.5 rounded-xl bg-[#ED1B23] hover:bg-[#C51017] text-white text-xs font-bold flex items-center gap-2 shadow-sm cursor-pointer self-start sm:self-auto"
+          className="px-4 py-2.5 rounded-xl bg-[#CC0001] hover:bg-[#A80001] text-white text-xs font-bold flex items-center gap-2 shadow-sm cursor-pointer self-start sm:self-auto"
         >
           <Plus className="w-4 h-4" />
           <span>Add Product</span>
@@ -352,7 +420,7 @@ export function ProductsManager() {
           className={`p-3.5 rounded-xl border text-xs font-semibold flex items-center gap-2 ${
             feedback.type === "success"
               ? "bg-emerald-50 border-emerald-200 text-[#247A45]"
-              : "bg-[#FFF2F2] border-[#FCD6D8] text-[#ED1B23]"
+              : "bg-[#FFF2F2] border-[#FCD6D8] text-[#CC0001]"
           }`}
         >
           {feedback.type === "success" ? (
@@ -368,33 +436,56 @@ export function ProductsManager() {
       <div className="bg-white rounded-2xl border border-[#E2E8F0] p-4 flex flex-col md:flex-row md:items-center justify-between gap-3">
         <div className="flex items-center gap-2 flex-wrap">
           <span className="text-xs font-bold text-[#1E293B] flex items-center gap-1 mr-1">
-            <Tag className="w-3.5 h-3.5 text-[#ED1B23]" /> Categories:
+            <Tag className="w-3.5 h-3.5 text-[#CC0001]" /> Categories:
           </span>
           <button
             type="button"
             onClick={() => setCategoryFilter("all")}
             className={`px-3 py-1 rounded-full text-xs font-semibold cursor-pointer ${
               categoryFilter === "all"
-                ? "bg-[#ED1B23] text-white shadow-2xs"
+                ? "bg-[#CC0001] text-white shadow-2xs"
                 : "bg-[#F1F5F9] text-[#475569] hover:bg-[#E2E8F0]"
             }`}
           >
             All ({products.length})
           </button>
-          {categories.map((cat) => (
-            <button
-              key={cat.id}
-              type="button"
-              onClick={() => setCategoryFilter(cat.name)}
-              className={`px-3 py-1 rounded-full text-xs font-semibold cursor-pointer ${
-                categoryFilter === cat.name
-                  ? "bg-[#ED1B23] text-white shadow-2xs"
-                  : "bg-[#F1F5F9] text-[#475569] hover:bg-[#E2E8F0]"
-              }`}
-            >
-              {cat.name}
-            </button>
-          ))}
+          {categories.map((cat) => {
+            const isActive = categoryFilter === cat.name;
+            return (
+              <span
+                key={cat.id}
+                className={`inline-flex items-center rounded-full text-xs font-semibold ${
+                  isActive
+                    ? "bg-[#CC0001] text-white shadow-2xs"
+                    : "bg-[#F1F5F9] text-[#475569]"
+                }`}
+              >
+                <button
+                  type="button"
+                  onClick={() => setCategoryFilter(cat.name)}
+                  className={`pl-3 pr-1.5 py-1 rounded-l-full cursor-pointer ${
+                    isActive ? "" : "hover:bg-[#E2E8F0]"
+                  }`}
+                >
+                  {cat.name} ({productsInCategory(cat).length})
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleCategoryDeleteClick(cat)}
+                  disabled={deletingCategory}
+                  title={`Delete category "${cat.name}"`}
+                  aria-label={`Delete category ${cat.name}`}
+                  className={`pr-2 pl-1 py-1 rounded-r-full cursor-pointer disabled:opacity-50 ${
+                    isActive
+                      ? "text-white/80 hover:text-white"
+                      : "text-[#94A3B8] hover:text-[#CC0001]"
+                  }`}
+                >
+                  <X className="w-3.5 h-3.5" />
+                </button>
+              </span>
+            );
+          })}
         </div>
 
         <form onSubmit={handleAddCategory} className="flex items-center gap-2 shrink-0">
@@ -403,11 +494,11 @@ export function ProductsManager() {
             value={newCategoryName}
             onChange={(e) => setNewCategoryName(e.target.value)}
             placeholder="New category..."
-            className="px-3 py-1.5 rounded-lg bg-[#F7F8FC] border border-[#E2E8F0] text-xs outline-none focus:border-[#ED1B23] w-36"
+            className="px-3 py-1.5 rounded-lg bg-[#F7F8FC] border border-[#E2E8F0] text-xs outline-none focus:border-[#CC0001] w-36"
           />
           <button
             type="submit"
-            className="px-3 py-1.5 rounded-lg bg-[#ED1B23] hover:bg-[#C51017] text-white text-xs font-bold cursor-pointer"
+            className="px-3 py-1.5 rounded-lg bg-[#CC0001] hover:bg-[#A80001] text-white text-xs font-bold cursor-pointer"
           >
             Add
           </button>
@@ -422,7 +513,7 @@ export function ProductsManager() {
           value={search}
           onChange={(e) => setSearch(e.target.value)}
           placeholder="Search products by name, slug, or category..."
-          className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white border border-[#E2E8F0] text-xs font-medium focus:border-[#ED1B23] outline-none"
+          className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white border border-[#E2E8F0] text-xs font-medium focus:border-[#CC0001] outline-none"
         />
       </div>
 
@@ -502,7 +593,7 @@ export function ProductsManager() {
                         <button
                           type="button"
                           onClick={() => openEditModal(prod)}
-                          className="p-2 rounded-lg border border-[#E2E8F0] hover:border-[#ED1B23] hover:text-[#ED1B23] transition-colors cursor-pointer"
+                          className="p-2 rounded-lg border border-[#E2E8F0] hover:border-[#CC0001] hover:text-[#CC0001] transition-colors cursor-pointer"
                           title="Edit product"
                         >
                           <Pencil className="w-3.5 h-3.5" />
@@ -510,7 +601,7 @@ export function ProductsManager() {
                         <button
                           type="button"
                           onClick={() => handleDelete(prod)}
-                          className="p-2 rounded-lg border border-[#E2E8F0] hover:border-[#ED1B23] hover:bg-[#FFF2F2] text-[#ED1B23] transition-colors cursor-pointer"
+                          className="p-2 rounded-lg border border-[#E2E8F0] hover:border-[#CC0001] hover:bg-[#FFF2F2] text-[#CC0001] transition-colors cursor-pointer"
                           title="Delete product"
                         >
                           <Trash2 className="w-3.5 h-3.5" />
@@ -541,7 +632,7 @@ export function ProductsManager() {
               <button
                 type="button"
                 onClick={() => setIsEditing(false)}
-                className="w-8 h-8 rounded-full bg-white border border-[#E2E8F0] hover:border-[#ED1B23] text-[#475569] hover:text-[#ED1B23] flex items-center justify-center cursor-pointer transition-colors"
+                className="w-8 h-8 rounded-full bg-white border border-[#E2E8F0] hover:border-[#CC0001] text-[#475569] hover:text-[#CC0001] flex items-center justify-center cursor-pointer transition-colors"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -552,7 +643,7 @@ export function ProductsManager() {
               className="flex-1 overflow-y-auto p-6 space-y-6"
             >
               {feedback?.type === "error" && (
-                <div className="p-3 rounded-xl bg-[#FFF2F2] border border-[#FCD6D8] text-xs font-semibold text-[#ED1B23]">
+                <div className="p-3 rounded-xl bg-[#FFF2F2] border border-[#FCD6D8] text-xs font-semibold text-[#CC0001]">
                   {feedback.text}
                 </div>
               )}
@@ -584,7 +675,7 @@ export function ProductsManager() {
                       Recommended Size: <strong className="text-[#1E293B]">800 × 600 px</strong> (or 1200 × 900 px)
                     </div>
                     <div>
-                      Aspect Ratio: <strong className="text-[#ED1B23]">4:3</strong> • Fits full product card with no cropping
+                      Aspect Ratio: <strong className="text-[#CC0001]">4:3</strong> • Fits full product card with no cropping
                     </div>
                   </div>
                 </div>
@@ -603,7 +694,7 @@ export function ProductsManager() {
                           setForm((prev) => ({ ...prev, name: e.target.value }))
                         }
                         placeholder="e.g. Premium Visiting Cards"
-                        className="w-full px-3.5 py-2.5 rounded-xl bg-[#F7F8FC] border border-[#E2E8F0] text-xs font-medium outline-none focus:border-[#ED1B23]"
+                        className="w-full px-3.5 py-2.5 rounded-xl bg-[#F7F8FC] border border-[#E2E8F0] text-xs font-medium outline-none focus:border-[#CC0001]"
                       />
                     </div>
 
@@ -619,7 +710,7 @@ export function ProductsManager() {
                           setForm((prev) => ({ ...prev, id: e.target.value }))
                         }
                         placeholder="e.g. business-cards"
-                        className="w-full px-3.5 py-2.5 rounded-xl bg-[#F7F8FC] border border-[#E2E8F0] text-xs font-mono outline-none focus:border-[#ED1B23] disabled:opacity-60"
+                        className="w-full px-3.5 py-2.5 rounded-xl bg-[#F7F8FC] border border-[#E2E8F0] text-xs font-mono outline-none focus:border-[#CC0001] disabled:opacity-60"
                       />
                     </div>
                   </div>
@@ -634,7 +725,7 @@ export function ProductsManager() {
                         onChange={(e) =>
                           setForm((prev) => ({ ...prev, category: e.target.value }))
                         }
-                        className="w-full px-3.5 py-2.5 rounded-xl bg-[#F7F8FC] border border-[#E2E8F0] text-xs font-semibold outline-none focus:border-[#ED1B23]"
+                        className="w-full px-3.5 py-2.5 rounded-xl bg-[#F7F8FC] border border-[#E2E8F0] text-xs font-semibold outline-none focus:border-[#CC0001]"
                       >
                         {categories.map((cat) => (
                           <option key={cat.id} value={cat.name}>
@@ -657,7 +748,7 @@ export function ProductsManager() {
                             cardType: e.target.value === "contact" ? 6 : prev.cardType,
                           }))
                         }
-                        className="w-full px-3.5 py-2.5 rounded-xl bg-[#F7F8FC] border border-[#E2E8F0] text-xs font-semibold outline-none focus:border-[#ED1B23]"
+                        className="w-full px-3.5 py-2.5 rounded-xl bg-[#F7F8FC] border border-[#E2E8F0] text-xs font-semibold outline-none focus:border-[#CC0001]"
                       >
                         <option value="configurable">Configurable Price Calculator</option>
                         <option value="contact">Contact / Custom Quote Only</option>
@@ -677,7 +768,7 @@ export function ProductsManager() {
                           cardType: Number(e.target.value) as 1 | 2 | 3 | 4 | 5 | 6,
                         }))
                       }
-                      className="w-full px-3.5 py-2.5 rounded-xl bg-[#F7F8FC] border border-[#E2E8F0] text-xs font-semibold outline-none focus:border-[#ED1B23]"
+                      className="w-full px-3.5 py-2.5 rounded-xl bg-[#F7F8FC] border border-[#E2E8F0] text-xs font-semibold outline-none focus:border-[#CC0001]"
                     >
                       {CARD_TYPE_OPTIONS.map((opt) => (
                         <option key={opt.value} value={opt.value}>
@@ -701,7 +792,7 @@ export function ProductsManager() {
                             sortOrder: parseInt(e.target.value, 10) || 0,
                           }))
                         }
-                        className="w-full px-3.5 py-2.5 rounded-xl bg-[#F7F8FC] border border-[#E2E8F0] text-xs outline-none focus:border-[#ED1B23]"
+                        className="w-full px-3.5 py-2.5 rounded-xl bg-[#F7F8FC] border border-[#E2E8F0] text-xs outline-none focus:border-[#CC0001]"
                       />
                     </div>
                     <div className="flex items-end pb-2">
@@ -715,7 +806,7 @@ export function ProductsManager() {
                               isActive: e.target.checked,
                             }))
                           }
-                          className="w-4 h-4 accent-[#ED1B23]"
+                          className="w-4 h-4 accent-[#CC0001]"
                         />
                         <span>Visible on storefront</span>
                       </label>
@@ -735,7 +826,7 @@ export function ProductsManager() {
                     setForm((prev) => ({ ...prev, description: e.target.value }))
                   }
                   placeholder="Short product description..."
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#F7F8FC] border border-[#E2E8F0] text-xs outline-none focus:border-[#ED1B23]"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#F7F8FC] border border-[#E2E8F0] text-xs outline-none focus:border-[#CC0001]"
                 />
               </div>
 
@@ -754,7 +845,7 @@ export function ProductsManager() {
                     <button
                       type="button"
                       onClick={addAttribute}
-                      className="px-3 py-1.5 rounded-lg bg-[#ED1B23] hover:bg-[#C51017] text-white text-xs font-bold flex items-center gap-1 cursor-pointer"
+                      className="px-3 py-1.5 rounded-lg bg-[#CC0001] hover:bg-[#A80001] text-white text-xs font-bold flex items-center gap-1 cursor-pointer"
                     >
                       <Plus className="w-3.5 h-3.5" /> Add Attribute
                     </button>
@@ -815,7 +906,7 @@ export function ProductsManager() {
                           <button
                             type="button"
                             onClick={() => removeAttribute(idx)}
-                            className="p-1.5 rounded-lg text-[#ED1B23] hover:bg-[#FFF2F2] cursor-pointer"
+                            className="p-1.5 rounded-lg text-[#CC0001] hover:bg-[#FFF2F2] cursor-pointer"
                           >
                             <Trash2 className="w-3.5 h-3.5" />
                           </button>
@@ -842,14 +933,14 @@ export function ProductsManager() {
                       <button
                         type="button"
                         onClick={generatePricingMatrix}
-                        className="px-3 py-1.5 rounded-lg bg-[#FFF2F2] border border-[#FCD6D8] text-[#ED1B23] hover:bg-[#ED1B23] hover:text-white text-xs font-bold flex items-center gap-1 cursor-pointer transition-colors"
+                        className="px-3 py-1.5 rounded-lg bg-[#FFF2F2] border border-[#FCD6D8] text-[#CC0001] hover:bg-[#CC0001] hover:text-white text-xs font-bold flex items-center gap-1 cursor-pointer transition-colors"
                       >
                         <Sparkles className="w-3.5 h-3.5" /> Auto-Generate Matrix
                       </button>
                       <button
                         type="button"
                         onClick={addPricingRow}
-                        className="px-3 py-1.5 rounded-lg bg-[#ED1B23] hover:bg-[#C51017] text-white text-xs font-bold flex items-center gap-1 cursor-pointer"
+                        className="px-3 py-1.5 rounded-lg bg-[#CC0001] hover:bg-[#A80001] text-white text-xs font-bold flex items-center gap-1 cursor-pointer"
                       >
                         <Plus className="w-3.5 h-3.5" /> Add Row
                       </button>
@@ -922,7 +1013,7 @@ export function ProductsManager() {
                             <button
                               type="button"
                               onClick={() => removePricingRow(rIdx)}
-                              className="p-1 text-[#ED1B23] hover:bg-[#FFF2F2] rounded cursor-pointer"
+                              className="p-1 text-[#CC0001] hover:bg-[#FFF2F2] rounded cursor-pointer"
                             >
                               <Trash2 className="w-3.5 h-3.5" />
                             </button>
@@ -945,7 +1036,7 @@ export function ProductsManager() {
                 <button
                   type="submit"
                   disabled={saving}
-                  className="px-6 py-2.5 rounded-xl bg-[#ED1B23] hover:bg-[#C51017] text-white text-xs font-extrabold flex items-center gap-2 cursor-pointer disabled:opacity-60"
+                  className="px-6 py-2.5 rounded-xl bg-[#CC0001] hover:bg-[#A80001] text-white text-xs font-extrabold flex items-center gap-2 cursor-pointer disabled:opacity-60"
                 >
                   <Save className="w-4 h-4" />
                   <span>{saving ? "Saving..." : "Save Product"}</span>
@@ -955,6 +1046,136 @@ export function ProductsManager() {
           </div>
         </div>
       )}
+
+      {/* Delete-category confirmation (only when products still use the category) */}
+      {categoryToDelete && (() => {
+        const affected = productsInCategory(categoryToDelete);
+        const otherCategories = categories.filter((c) => c.id !== categoryToDelete.id);
+        const canMove = otherCategories.length > 0;
+        const mode = canMove ? deleteMode : "delete";
+        return (
+          <div
+            className="fixed inset-0 z-50 bg-slate-900/35 backdrop-blur-xs flex items-center justify-center p-4"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="delete-category-title"
+          >
+            <div className="w-full max-w-md bg-white rounded-2xl border border-[#E2E8F0] shadow-2xl p-6 space-y-4">
+              <div className="flex items-start gap-3">
+                <div className="w-10 h-10 rounded-xl bg-[#FFF2F2] text-[#CC0001] flex items-center justify-center shrink-0">
+                  <AlertCircle className="w-5 h-5" />
+                </div>
+                <div className="space-y-1">
+                  <h3 id="delete-category-title" className="text-base font-bold text-[#1E293B]">
+                    Delete &ldquo;{categoryToDelete.name}&rdquo;?
+                  </h3>
+                  <p className="text-xs text-[#64748B] leading-relaxed">
+                    {affected.length} product{affected.length === 1 ? " is" : "s are"} still
+                    in this category. Choose what should happen to{" "}
+                    {affected.length === 1 ? "it" : "them"}.
+                  </p>
+                </div>
+              </div>
+
+              <ul className="max-h-32 overflow-y-auto rounded-xl bg-[#F7F8FC] border border-[#E2E8F0] divide-y divide-[#E2E8F0] text-xs text-[#1E293B]">
+                {affected.map((p) => (
+                  <li key={p.id} className="px-3 py-2 flex items-center justify-between gap-2">
+                    <span className="truncate">{p.name}</span>
+                    {!p.isActive && (
+                      <span className="text-[10px] text-[#94A3B8] shrink-0">inactive</span>
+                    )}
+                  </li>
+                ))}
+              </ul>
+
+              <div className="space-y-2.5 text-xs">
+                <label
+                  className={`flex items-start gap-2.5 p-3 rounded-xl border cursor-pointer ${
+                    mode === "move" ? "border-[#CC0001] bg-[#FFF2F2]/50" : "border-[#E2E8F0]"
+                  } ${canMove ? "" : "opacity-50 cursor-not-allowed"}`}
+                >
+                  <input
+                    type="radio"
+                    name="category-delete-mode"
+                    className="mt-0.5 accent-[#CC0001]"
+                    checked={mode === "move"}
+                    disabled={!canMove}
+                    onChange={() => setDeleteMode("move")}
+                  />
+                  <span className="flex-1 space-y-2">
+                    <span className="block font-semibold text-[#1E293B]">
+                      Move the products to another category
+                    </span>
+                    {canMove ? (
+                      <select
+                        value={moveToId}
+                        onChange={(e) => {
+                          setMoveToId(e.target.value);
+                          setDeleteMode("move");
+                        }}
+                        className="w-full px-3 py-2 rounded-lg bg-white border border-[#E2E8F0] outline-none focus:border-[#CC0001]"
+                      >
+                        {otherCategories.map((c) => (
+                          <option key={c.id} value={c.id}>
+                            {c.name}
+                          </option>
+                        ))}
+                      </select>
+                    ) : (
+                      <span className="block text-[#64748B]">No other category exists.</span>
+                    )}
+                  </span>
+                </label>
+
+                <label
+                  className={`flex items-start gap-2.5 p-3 rounded-xl border cursor-pointer ${
+                    mode === "delete" ? "border-[#CC0001] bg-[#FFF2F2]/50" : "border-[#E2E8F0]"
+                  }`}
+                >
+                  <input
+                    type="radio"
+                    name="category-delete-mode"
+                    className="mt-0.5 accent-[#CC0001]"
+                    checked={mode === "delete"}
+                    onChange={() => setDeleteMode("delete")}
+                  />
+                  <span>
+                    <span className="block font-semibold text-[#1E293B]">
+                      Delete the products too
+                    </span>
+                    <span className="block text-[#64748B]">This cannot be undone.</span>
+                  </span>
+                </label>
+              </div>
+
+              <div className="pt-2 flex items-center justify-end gap-3">
+                <button
+                  type="button"
+                  onClick={() => setCategoryToDelete(null)}
+                  disabled={deletingCategory}
+                  className="px-5 py-2.5 rounded-xl border border-[#E2E8F0] text-xs font-bold text-[#1E293B] hover:bg-[#F7F8FC] cursor-pointer disabled:opacity-60"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="button"
+                  onClick={() =>
+                    void deleteCategory(
+                      categoryToDelete,
+                      mode === "delete" ? { deleteProducts: true } : { moveTo: moveToId }
+                    )
+                  }
+                  disabled={deletingCategory || (mode === "move" && !moveToId)}
+                  className="px-5 py-2.5 rounded-xl bg-[#CC0001] hover:bg-[#A80001] text-white text-xs font-bold flex items-center gap-2 cursor-pointer disabled:opacity-60"
+                >
+                  <Trash2 className="w-4 h-4" />
+                  <span>{deletingCategory ? "Deleting..." : "Delete Category"}</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        );
+      })()}
     </div>
   );
 }

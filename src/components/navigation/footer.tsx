@@ -43,13 +43,6 @@ export function Footer({ settings = DEFAULT_SITE_SETTINGS }: FooterProps) {
     }
   };
 
-  const handleAboutClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
-    if (typeof window !== "undefined" && window.location.pathname === "/") {
-      e.preventDefault();
-      scrollToElementId("reviews");
-    }
-  };
-
   return (
     <footer className="w-full bg-[#FFFFFF] border-t border-[#E5E7EB] pt-10 text-[#333333] font-sans">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -77,7 +70,7 @@ export function Footer({ settings = DEFAULT_SITE_SETTINGS }: FooterProps) {
                 href={whatsappUrl()}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 text-[14px] font-medium text-[#ED1B23] hover:text-[#C51017] transition-colors"
+                className="inline-flex items-center gap-2 text-[14px] font-medium text-[#CC0001] hover:text-[#A80001] transition-colors"
               >
                 <Phone className="w-4 h-4 shrink-0" />
                 <span>{settings.phone || "+91 93619 15818"}</span>
@@ -85,7 +78,7 @@ export function Footer({ settings = DEFAULT_SITE_SETTINGS }: FooterProps) {
 
               <a
                 href={`mailto:${settings.email || "printkit.in@gmail.com"}`}
-                className="inline-flex items-center gap-2 text-[14px] font-medium text-[#ED1B23] hover:text-[#C51017] transition-colors"
+                className="inline-flex items-center gap-2 text-[14px] font-medium text-[#CC0001] hover:text-[#A80001] transition-colors"
               >
                 <Mail className="w-4 h-4 shrink-0" />
                 <span>{settings.email || "printkit.in@gmail.com"}</span>
@@ -95,7 +88,7 @@ export function Footer({ settings = DEFAULT_SITE_SETTINGS }: FooterProps) {
 
           {/* Col 2: Services */}
           <div>
-            <h4 className="text-[16px] sm:text-[20px] font-semibold text-[#0F1117] mb-3 sm:mb-3.5">
+            <h4 className="text-[16px] sm:text-[20px] font-semibold text-[#0E0F09] mb-3 sm:mb-3.5">
               Services
             </h4>
             <ul className="flex flex-col gap-2 sm:gap-2.5">
@@ -104,7 +97,7 @@ export function Footer({ settings = DEFAULT_SITE_SETTINGS }: FooterProps) {
                   <Link
                     href="/#products"
                     onClick={(e) => handleServiceClick(e, item.categoryId)}
-                    className="text-[13px] sm:text-[14px] text-[#333333] hover:text-[#ED1B23] transition-colors"
+                    className="text-[13px] sm:text-[14px] text-[#333333] hover:text-[#CC0001] transition-colors"
                   >
                     {item.label}
                   </Link>
@@ -115,15 +108,14 @@ export function Footer({ settings = DEFAULT_SITE_SETTINGS }: FooterProps) {
 
           {/* Col 3: Support */}
           <div>
-            <h4 className="text-[16px] sm:text-[20px] font-semibold text-[#0F1117] mb-3 sm:mb-3.5">
+            <h4 className="text-[16px] sm:text-[20px] font-semibold text-[#0E0F09] mb-3 sm:mb-3.5">
               Support
             </h4>
             <ul className="flex flex-col gap-2 sm:gap-2.5">
               <li>
                 <Link
-                  href="/#reviews"
-                  onClick={handleAboutClick}
-                  className="text-[13px] sm:text-[14px] text-[#333333] hover:text-[#ED1B23] transition-colors"
+                  href="/about"
+                  className="text-[13px] sm:text-[14px] text-[#333333] hover:text-[#CC0001] transition-colors"
                 >
                   About Us
                 </Link>
@@ -133,7 +125,7 @@ export function Footer({ settings = DEFAULT_SITE_SETTINGS }: FooterProps) {
                   href={whatsappUrl("Customer Support")}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-[13px] sm:text-[14px] text-[#333333] hover:text-[#ED1B23] transition-colors"
+                  className="text-[13px] sm:text-[14px] text-[#333333] hover:text-[#CC0001] transition-colors"
                 >
                   Customer Support
                 </a>
@@ -141,7 +133,7 @@ export function Footer({ settings = DEFAULT_SITE_SETTINGS }: FooterProps) {
               <li>
                 <Link
                   href="/terms-and-conditions"
-                  className="text-[13px] sm:text-[14px] text-[#333333] hover:text-[#ED1B23] transition-colors"
+                  className="text-[13px] sm:text-[14px] text-[#333333] hover:text-[#CC0001] transition-colors"
                 >
                   Terms &amp; Conditions
                 </Link>

@@ -91,7 +91,7 @@ export default function AdminLoginPage() {
 
         <form onSubmit={handleSubmit} className="p-8 space-y-5">
           {error && (
-            <div className="p-3 rounded-xl bg-[#FFF2F2] border border-[#FCD6D8] text-xs font-semibold text-[#ED1B23] flex items-center gap-2">
+            <div className="p-3 rounded-xl bg-[#FFF2F2] border border-[#FCD6D8] text-xs font-semibold text-[#CC0001] flex items-center gap-2">
               <AlertCircle className="w-4 h-4 shrink-0" />
               <span>{error}</span>
             </div>
@@ -109,7 +109,7 @@ export default function AdminLoginPage() {
                 value={username}
                 onChange={(e) => setUsername(e.target.value)}
                 placeholder="admin"
-                className="w-full pl-10 pr-4 py-3 rounded-xl bg-[#F7F8FC] border border-[#E2E8F0] text-sm font-medium text-[#1E293B] focus:bg-white focus:border-[#ED1B23] focus:ring-2 focus:ring-[#ED1B23]/15 outline-none transition-all"
+                className="w-full pl-10 pr-4 py-3 rounded-xl bg-[#F7F8FC] border border-[#E2E8F0] text-sm font-medium text-[#1E293B] focus:bg-white focus:border-[#CC0001] focus:ring-2 focus:ring-[#CC0001]/15 outline-none transition-all"
               />
             </div>
           </div>
@@ -126,7 +126,7 @@ export default function AdminLoginPage() {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="Enter admin password"
-                className="w-full pl-10 pr-4 py-3 rounded-xl bg-[#F7F8FC] border border-[#E2E8F0] text-sm font-medium text-[#1E293B] focus:bg-white focus:border-[#ED1B23] focus:ring-2 focus:ring-[#ED1B23]/15 outline-none transition-all"
+                className="w-full pl-10 pr-4 py-3 rounded-xl bg-[#F7F8FC] border border-[#E2E8F0] text-sm font-medium text-[#1E293B] focus:bg-white focus:border-[#CC0001] focus:ring-2 focus:ring-[#CC0001]/15 outline-none transition-all"
               />
             </div>
           </div>
@@ -134,7 +134,7 @@ export default function AdminLoginPage() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full py-3.5 rounded-xl bg-[#ED1B23] hover:bg-[#C51017] text-white font-bold text-sm shadow-md shadow-[#ED1B23]/20 transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-70"
+            className="w-full py-3.5 rounded-xl bg-[#CC0001] hover:bg-[#A80001] text-white font-bold text-sm shadow-md shadow-[#CC0001]/20 transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-70"
           >
             <span>{loading ? "Signing in..." : "Sign In to Admin Panel"}</span>
             <ArrowRight className="w-4 h-4" />
@@ -158,7 +158,7 @@ export default function AdminLoginPage() {
           <div className="text-center pt-1">
             <Link
               href="/"
-              className="text-xs font-semibold text-[#64748B] hover:text-[#ED1B23] transition-colors"
+              className="text-xs font-semibold text-[#64748B] hover:text-[#CC0001] transition-colors"
             >
               ← Back to PrintKit Storefront
             </Link>
