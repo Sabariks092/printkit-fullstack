@@ -108,7 +108,7 @@ export function CardType4CustomDimension({ product, whatsappNumber, onSelectProd
       <div className="p-4 sm:p-5 flex flex-col flex-1 gap-3.5 sm:gap-4">
         {/* Title & Subtitle */}
         <div className="space-y-1">
-          <h3 className="text-[17px] font-semibold text-[#3A3B35] leading-snug tracking-tight group-hover:text-[#CC0001] transition-colors">
+          <h3 className="text-[19px] font-bold text-[#0E0F09] leading-snug tracking-tight group-hover:text-[#CC0001] transition-colors">
             {product.name}
           </h3>
           {product.description && (

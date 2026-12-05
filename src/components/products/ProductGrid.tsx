@@ -115,7 +115,7 @@ export function ProductGrid({
         {/* Section Header */}
         <div className="text-center flex flex-col items-center gap-1.5">
       
-          <h2 className="text-[20px] sm:text-[24px] lg:text-[28px] font-semibold text-[#3A3B35] tracking-tight leading-tight">
+          <h2 className="text-[20px] sm:text-[25px] lg:text-[30px] font-bold text-[#0E0F09] tracking-tight leading-tight">
             Our Print Catalogue
           </h2>
         </div>
@@ -135,10 +135,10 @@ export function ProductGrid({
                 role="tab"
                 aria-selected={isSelected}
                 onClick={() => toggleCategory(opt.id)}
-                className={`px-[22px] py-[9px] rounded-[22px] text-[15px] font-medium transition-all duration-200 cursor-pointer whitespace-nowrap ${
+                className={`px-[22px] py-[9px] rounded-[22px] text-[15px] font-semibold transition-all duration-200 cursor-pointer whitespace-nowrap ${
                   isSelected
                     ? "bg-[#CC0001] text-white shadow-sm"
-                    : "bg-[#F7F6FA] text-[#555555] hover:bg-[#E0E0E0] hover:text-[#0E0F09]"
+                    : "bg-[#F7F6FA] text-[#0E0F09] hover:bg-[#E0E0E0]"
                 }`}
               >
                 {opt.name}
@@ -200,7 +200,7 @@ export function ProductGrid({
                       className={`px-4 py-[7px] rounded-[18px] text-xs font-semibold transition-colors cursor-pointer ${
                         isSelected
                           ? "bg-[#CC0001] text-white"
-                          : "bg-[#F7F6FA] text-[#555555] hover:bg-[#E0E0E0]"
+                          : "bg-[#F7F6FA] text-[#0E0F09] hover:bg-[#E0E0E0]"
                       }`}
                     >
                       {opt.name}

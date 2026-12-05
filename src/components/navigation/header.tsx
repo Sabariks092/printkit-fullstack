@@ -27,12 +27,12 @@ export function Header({
 
   const filteredSearchItems = searchQuery.trim()
     ? products.filter((item) => {
-        const query = searchQuery.trim().toLowerCase();
-        return (
-          item.name.toLowerCase().includes(query) ||
-          item.category.toLowerCase().includes(query)
-        );
-      })
+      const query = searchQuery.trim().toLowerCase();
+      return (
+        item.name.toLowerCase().includes(query) ||
+        item.category.toLowerCase().includes(query)
+      );
+    })
     : [];
 
   useEffect(() => {
@@ -93,17 +93,10 @@ export function Header({
     window.open(url, "_blank", "noopener,noreferrer");
   };
 
-  const bulkOrderUrl = (() => {
-    const phoneNumber =
-      settings.whatsappNumber.replace(/[^0-9]/g, "") || "919361915818";
-    const message = `Hello ${settings.businessName || "PrintKit"}! 👋\n\nI would like to enquire about a *Bulk Order*.\n\n• *Product(s):* \n• *Estimated Quantity:* \n• *Size / Print Specifications:* \n• *Delivery Location:* \n\nPlease share your best bulk pricing and delivery timeline. Thank you!`;
-    return `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
-  })();
-
   return (
     <header className="sticky top-0 z-50 w-full bg-[#FFFFFF] border-b border-[#E5E7EB] shadow-[0_1px_4px_rgba(14,15,9,0.06)] font-sans">
       {/* DESKTOP NAVBAR — 3 columns; justify-between keeps both gaps identical */}
-      <div className="hidden lg:flex items-center justify-between gap-8 max-w-7xl mx-auto px-6 lg:px-8 h-23">
+      <div className="hidden lg:flex items-center justify-between gap-6 max-w-7xl mx-auto px-6 lg:px-8 h-23">
         {/* Left: Brand Logo */}
         <div className="flex items-center shrink-0">
           <Link href="/" className="flex items-center shrink-0">
@@ -118,7 +111,7 @@ export function Header({
         </div>
 
         {/* Center: Search Bar */}
-        <div className="flex-1 max-w-[520px] relative" ref={desktopSearchRef}>
+        <div className="flex-1 min-w-[160px] mx-12 max-w-full relative" ref={desktopSearchRef}>
           <form onSubmit={handleSearchSubmit} className="relative w-full">
             <input
               type="text"
@@ -196,16 +189,10 @@ export function Header({
         </div>
 
         {/* Right: Bulk Order & WhatsApp CTAs */}
-        <div className="flex items-center justify-end gap-6 shrink-0">
-          <a
-            href={bulkOrderUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-[13px] font-semibold text-[#CC0001] hover:text-[#A80001] underline underline-offset-4 decoration-[1.5px] hover:decoration-2 transition-colors whitespace-nowrap"
-          >
-            Bulk Order
-          </a>
-
+        <div className="flex items-center justify-end gap-4 shrink-0">
+          <p className="text-base xl:text-[22px] font-bold text-[#0E0F09] tracking-tight whitespace-nowrap">
+            <span > For Bulk Orders </span>
+          </p>
           <button
             type="button"
             onClick={handleWhatsAppContact}
@@ -222,43 +209,41 @@ export function Header({
       </div>
 
       {/* MOBILE NAVBAR */}
-      <div className="flex lg:hidden flex-col px-3 sm:px-4 py-2.5 sm:py-3 gap-2.5 sm:gap-3">
+      <div className="flex lg:hidden flex-col px-4 sm:px-6 py-2.5 sm:py-3 gap-2.5 sm:gap-3">
         <div className="flex items-center justify-between gap-2 min-w-0">
           <Link href="/" className="flex items-center shrink-0 min-w-0">
             <img
               src="/logo/Printkit%20Final%20Logo_page-0001.jpg"
               alt={`${settings.businessName} Logo`}
-              width={150}
-              height={42}
-              className="h-7 sm:h-9 w-auto max-w-[130px] sm:max-w-none object-contain"
+              width={250}
+              height={92}
+              className="h-14 sm:h-14 w-auto max-w-[165px] sm:max-w-none object-contain"
             />
           </Link>
+          <div className="justify-end items-center flex flex-col gap-2">
+            <p className="text-center text-[12px] sm:text-lg font-bold text-[#0E0F09] tracking-tight leading-tight">
+            <span> For Bulk Orders</span>
+          </p>
 
           <div className="flex items-center gap-3 shrink-0">
-            <a
-              href={bulkOrderUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-[11px] sm:text-xs font-semibold text-[#CC0001] hover:text-[#A80001] underline underline-offset-4 decoration-[1.5px] whitespace-nowrap shrink-0"
-            >
-              Bulk Order
-            </a>
-
             <button
               type="button"
               onClick={handleWhatsAppContact}
-              className="relative overflow-hidden group px-2.5 sm:px-4 py-1.5 sm:py-2 rounded-full bg-[#CC0001] hover:bg-[#A80001] text-white font-semibold text-[11px] sm:text-xs shadow-xs flex items-center justify-center gap-1 sm:gap-1.5 cursor-pointer shrink-0 whitespace-nowrap"
+              className="relative overflow-hidden group px-2.5 sm:px-4 py-1.5 sm:py-2 rounded-full bg-[#CC0001] hover:bg-[#A80001] text-white font-semibold text-[14px] sm:text-xs shadow-xs flex items-center justify-center gap-1 sm:gap-1.5 cursor-pointer shrink-0 whitespace-nowrap"
             >
               <FontAwesomeIcon
                 icon={faWhatsapp}
-                className="text-sm sm:text-base text-white shrink-0"
+                className="text-lg sm:text-base text-white shrink-0"
               />
               <span>
                 Enquire<span className="hidden sm:inline"> Now</span>
               </span>
             </button>
           </div>
+          </div>
         </div>
+
+
 
         {/* MOBILE SEARCH */}
         <div className="relative w-full" ref={mobileSearchRef}>
